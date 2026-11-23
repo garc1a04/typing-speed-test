@@ -1,4 +1,5 @@
 <section class="typing-page">
-    <app-typing-header></app-typing-header>
-    <app-typing-action></app-typing-action>
+    <app-typing-header [wpm]="0" [accuracy]="100" [time]="'00:00'" [personalBestScore]="0"
+        (difficultyChange)="onDifficultyChange($event)" />
+    <app-typing-action />
 </section>

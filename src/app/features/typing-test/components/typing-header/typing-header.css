@@ -1,3 +1,7 @@
+.typing-header {
+    margin-bottom: 2rem;
+}
+
 .typing-header__principal {
     display: flex;
     align-items: center;

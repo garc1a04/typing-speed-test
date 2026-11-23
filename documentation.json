@@ -523,8 +523,64 @@
             "templateData": "<div class=\"badge\">\n    <div class=\"icon-container\">\n        <ng-content select=\"[badge-icon]\" />\n    </div>\n\n    <div class=\"content\">\n        <ng-content />\n    </div>\n</div>"
         },
         {
+            "name": "ButtonAction",
+            "id": "component-ButtonAction-92fbef10d05e0bc6400f6de316a47b8b1ee473ee983274f0cd91402daf4dcbc44c6550819d8c6454420ae121fa698f385bae5261a80ae2371a9daca47e8673bd",
+            "file": "src/app/shared/components/button-action/button-action.ts",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "app-button-action",
+            "styleUrls": [
+                "./button-action.css"
+            ],
+            "styles": [],
+            "templateUrl": [
+                "./button-action.html"
+            ],
+            "templateVariables": [],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [],
+            "outputsClass": [],
+            "propertiesClass": [],
+            "methodsClass": [],
+            "coverageIgnore": false,
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import { Component } from '@angular/core';\n\n@Component({\n  selector: 'app-button-action',\n  imports: [],\n  templateUrl: './button-action.html',\n  styleUrl: './button-action.css',\n})\nexport class ButtonAction {}\n",
+            "styleUrl": "./button-action.css",
+            "assetsDirs": [],
+            "styleUrlsData": [
+                {
+                    "data": ".typing-action {\n    color: white;\n    cursor: pointer;\n    font-weight: 700;\n    font-size: 1.4rem;\n    padding: 1rem 2rem;\n    border-radius: 0.5rem;\n    background: hsl(214, 100%, 55%);\n    border: solid 0.01rem hsl(240, 3%, 46%);\n    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;\n}\n\n.typing-action:hover,\n.typing-action:focus-visible {\n    background: hsl(210, 100%, 74%);\n}\n\n.typing-action:focus-visible {\n    color: white;\n    outline-offset: 1px;\n    outline: 2px solid hsl(210, 100%, 65%);\n}",
+                    "styleUrl": "./button-action.css"
+                }
+            ],
+            "stylesData": "",
+            "extends": [],
+            "relationships": {
+                "incoming": [
+                    {
+                        "name": "TypingStart",
+                        "type": "component"
+                    }
+                ],
+                "outgoing": []
+            },
+            "templateData": "<button class=\"typing-action\">\n    <ng-content></ng-content>\n</button>"
+        },
+        {
             "name": "ButtonSelector",
-            "id": "component-ButtonSelector-3f6b4fa2c0a3c9d85f1e229a0ec556a5aaf04907f970f1cbfb5836d7e7800496e960a4ee029cb81534eaa9714fc7d1530f8de99a6dd80d9b3ef730ddfbe854ac",
+            "id": "component-ButtonSelector-d580672c3b7b96a77e8796b583db327f1c2774ec1f26fdf04bbfacf668cf0bfb12cdfa111a3a69055a1f74ca0f314b80a5db495df5482431e6e880072b9c9bcb",
             "file": "src/app/shared/components/button-selector/button-selector.ts",
             "encapsulation": [],
             "entryComponents": [],
@@ -556,7 +612,7 @@
             "description": "",
             "rawdescription": "\n",
             "type": "component",
-            "sourceCode": "import { Component } from '@angular/core';\n\n@Component({\n  selector: 'app-button-selector',\n  imports: [],\n  templateUrl: './button-selector.html',\n  styleUrl: './button-selector.css',\n})\nexport class ButtonSelector {}\n",
+            "sourceCode": "import { Component } from '@angular/core';\n\n@Component({\n  selector: 'app-button-selector',\n  imports: [],\n  templateUrl: './button-selector.html',\n  styleUrl: './button-selector.css',\n})\nexport class ButtonSelector { }\n",
             "styleUrl": "./button-selector.css",
             "assetsDirs": [],
             "styleUrlsData": [
@@ -1107,7 +1163,7 @@
         },
         {
             "name": "TypingHeader",
-            "id": "component-TypingHeader-1ef9db7693403c22cd3bd0eb1aa115a457a7b5f2a97bc8accc927903fd9fd37f758331a6c1ea66d3c4b313e3e2cfaf928a1b336c95c26369043d3e40916e7949",
+            "id": "component-TypingHeader-a3bdba9d6e7cef86c0cef9f400e603817ca74ff0629ac402de37cfd8fbf6a41abc549156aa498f1c9d6a9255ad5a4bed12549f2798f69fd59a80c0c7650ec0e8",
             "file": "src/app/features/typing-test/components/typing-header/typing-header.ts",
             "encapsulation": [],
             "entryComponents": [],
@@ -1138,6 +1194,9 @@
                     "description": "",
                     "line": 15,
                     "rawdescription": "\n",
+                    "modifierKind": [
+                        148
+                    ],
                     "required": false
                 },
                 {
@@ -1151,6 +1210,9 @@
                     "description": "",
                     "line": 17,
                     "rawdescription": "\n",
+                    "modifierKind": [
+                        148
+                    ],
                     "required": true
                 },
                 {
@@ -1165,6 +1227,9 @@
                     "description": "",
                     "line": 16,
                     "rawdescription": "\n",
+                    "modifierKind": [
+                        148
+                    ],
                     "required": false
                 },
                 {
@@ -1179,29 +1244,31 @@
                     "description": "",
                     "line": 14,
                     "rawdescription": "\n",
+                    "modifierKind": [
+                        148
+                    ],
                     "required": false
                 }
             ],
-            "outputsClass": [],
-            "propertiesClass": [
+            "outputsClass": [
                 {
-                    "name": "difficulty",
+                    "name": "difficultyChange",
                     "coverageIgnore": false,
-                    "defaultValue": "signal<DifficultyLevel>(1)",
                     "deprecated": false,
                     "deprecationMessage": "",
-                    "type": "unknown",
+                    "type": "DifficultyLevel",
                     "indexKey": "",
                     "optional": false,
                     "description": "",
                     "line": 18,
                     "rawdescription": "\n",
                     "modifierKind": [
-                        124,
                         148
-                    ]
+                    ],
+                    "required": false
                 }
             ],
+            "propertiesClass": [],
             "methodsClass": [
                 {
                     "name": "onDifficultyChange",
@@ -1262,12 +1329,12 @@
             "description": "",
             "rawdescription": "\n",
             "type": "component",
-            "sourceCode": "import { Component, input, signal } from '@angular/core';\nimport { PersonalBestBadge } from '../personal-best-badge/personal-best-badge';\nimport { DifficultyLevel, SelectorDifficulty } from '../selector-difficulty/selector-difficulty';\nimport { SelectorMode } from '../selector-mode/selector-mode';\nimport { TypingMetrics } from '../typing-metrics/typing-metrics';\n\n@Component({\n  selector: 'app-typing-header',\n  imports: [PersonalBestBadge, SelectorDifficulty, SelectorMode, TypingMetrics],\n  templateUrl: './typing-header.html',\n  styleUrl: './typing-header.css',\n})\nexport class TypingHeader {\n  wpm = input<number>(0);\n  accuracy = input<number>(100);\n  time = input<string | number>('00:00');\n  personalBestScore = input.required<number>();\n  protected readonly difficulty = signal<DifficultyLevel>(1);\n\n  onDifficultyChange(level: DifficultyLevel): void {\n    this.difficulty.set(level);\n  }\n}\n",
+            "sourceCode": "import { Component, input, output } from '@angular/core';\nimport { PersonalBestBadge } from '../personal-best-badge/personal-best-badge';\nimport { DifficultyLevel, SelectorDifficulty } from '../selector-difficulty/selector-difficulty';\nimport { SelectorMode } from '../selector-mode/selector-mode';\nimport { TypingMetrics } from '../typing-metrics/typing-metrics';\n\n@Component({\n  selector: 'app-typing-header',\n  imports: [PersonalBestBadge, SelectorDifficulty, SelectorMode, TypingMetrics],\n  templateUrl: './typing-header.html',\n  styleUrl: './typing-header.css',\n})\nexport class TypingHeader {\n  readonly wpm = input<number>(0);\n  readonly accuracy = input<number>(100);\n  readonly time = input<string | number>('00:00');\n  readonly personalBestScore = input.required<number>();\n  readonly difficultyChange = output<DifficultyLevel>();\n\n  onDifficultyChange(level: DifficultyLevel): void {\n    this.difficultyChange.emit(level);\n  }\n}\n",
             "styleUrl": "./typing-header.css",
             "assetsDirs": [],
             "styleUrlsData": [
                 {
-                    "data": ".typing-header__principal {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    flex-wrap: wrap;\n    margin-bottom: 5rem;\n}\n\n.typing-header__selectors,\n.typing-header__data {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    flex-wrap: wrap;\n    gap: 5rem;\n}",
+                    "data": ".typing-header {\n    margin-bottom: 2rem;\n}\n\n.typing-header__principal {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    flex-wrap: wrap;\n    margin-bottom: 5rem;\n}\n\n.typing-header__selectors,\n.typing-header__data {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    flex-wrap: wrap;\n    gap: 5rem;\n}",
                     "styleUrl": "./typing-header.css"
                 }
             ],
@@ -1299,7 +1366,7 @@
                     }
                 ]
             },
-            "templateData": "<section class=\"typing-header\">\n    <section class=\"typing-header__principal\">\n        <img src=\"assets/images/logo-large.svg\">\n        <app-personal-best-badge [score]=\"personalBestScore()\" />\n    </section>\n    <section class=\"typing-header__data\">\n\n        <div class=\"typing-header__metrics\">\n            <app-typing-metrics />\n        </div>\n\n        <div class=\"typing-header__selectors\">\n            <app-selector-difficulty (difficultySelected)=\"onDifficultyChange($event)/>\n            <app-selector-mode />\n        </div>\n    </section>\n</section>"
+            "templateData": "<section class=\"typing-header\">\n    <section class=\"typing-header__principal\">\n        <img src=\"assets/images/logo-large.svg\">\n        <app-personal-best-badge [score]=\"personalBestScore()\" />\n    </section>\n    <section class=\"typing-header__data\">\n\n        <div class=\"typing-header__metrics\">\n            <app-typing-metrics />\n        </div>\n\n        <div class=\"typing-header__selectors\">\n            <app-selector-difficulty (difficultySelected)=\"onDifficultyChange($event)\" />\n            <app-selector-mode />\n        </div>\n    </section>\n</section>"
         },
         {
             "name": "TypingMetrics",
@@ -1408,6 +1475,66 @@
                 ]
             },
             "templateData": "<div class=\"typing-metrics\">\n    <app-metric>\n        <span class=\"typing-metrics-title\" metrics-title>WPM: </span>\n        <span class=\"typing-metrics-value\" metric-value>{{ wpm() }}</span>\n    </app-metric>\n\n    <app-metric>\n        <span class=\"typing-metrics-title\" metrics-title>Accuracy: </span>\n        <span class=\"typing-metrics-value\" metric-value>{{ accuracy() }} %</span>\n    </app-metric>\n\n    <app-metric>\n        <span class=\"typing-metrics-title\" metrics-title>Time: </span>\n        <span class=\"typing-metrics-value\" metric-value>{{ time() }}</span>\n    </app-metric>\n</div>"
+        },
+        {
+            "name": "TypingStart",
+            "id": "component-TypingStart-227249abd4a1dd1a5c164fec718e8ff9e30e2fbefd7e58ce827fbfd886bb44d6ac4670aac9b7e4d8abc1b57d59cfc251c6850194e453cfe7a77ed06d3f4f7c15",
+            "file": "src/app/features/typing-test/components/typing-start/typing-start.ts",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "app-typing-start",
+            "styleUrls": [
+                "./typing-start.css"
+            ],
+            "styles": [],
+            "templateUrl": [
+                "./typing-start.html"
+            ],
+            "templateVariables": [],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [],
+            "outputsClass": [],
+            "propertiesClass": [],
+            "methodsClass": [],
+            "coverageIgnore": false,
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [
+                {
+                    "name": "ButtonAction"
+                }
+            ],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import { Component } from '@angular/core';\nimport { ButtonAction } from '../../../../shared/components/button-action/button-action';\n\n@Component({\n  selector: 'app-typing-start',\n  imports: [ButtonAction],\n  templateUrl: './typing-start.html',\n  styleUrl: './typing-start.css',\n})\nexport class TypingStart { }\n",
+            "styleUrl": "./typing-start.css",
+            "assetsDirs": [],
+            "styleUrlsData": [
+                {
+                    "data": ".typing-start {\n    background-color: white;\n}\n\n.background-blur {\n    background-color: gray;\n    filter: blur(5px);\n    width: 1000px;\n    height: 1000px;\n}\n\n.typing-start-button {\n    z-index: 2;\n}",
+                    "styleUrl": "./typing-start.css"
+                }
+            ],
+            "stylesData": "",
+            "extends": [],
+            "relationships": {
+                "incoming": [],
+                "outgoing": [
+                    {
+                        "name": "ButtonAction",
+                        "type": "component"
+                    }
+                ]
+            },
+            "templateData": "<section class=\"typing-start\">\n</section>\n<app-button-action class=\"typing-start-button\">\n    Start Typing Test\n</app-button-action>"
         },
         {
             "name": "TypingTest",
@@ -1582,7 +1709,7 @@
                     }
                 ]
             },
-            "templateData": "<section class=\"typing-page\">\n    <app-typing-header></app-typing-header>\n    <app-typing-action></app-typing-action>\n</section>"
+            "templateData": "<section class=\"typing-page\">\n    <app-typing-header [wpm]=\"0\" [accuracy]=\"100\" [time]=\"'00:00'\" [personalBestScore]=\"0\"\n        (difficultyChange)=\"onDifficultyChange($event)\" />\n    <app-typing-action />\n</section>"
         }
     ],
     "modules": [],
@@ -1779,6 +1906,15 @@
                 "status": "low"
             },
             {
+                "filePath": "src/app/features/typing-test/components/typing-start/typing-start.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "TypingStart",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
                 "filePath": "src/app/features/typing-test/directives/typing-listener.directive.ts",
                 "type": "directive",
                 "linktype": "directive",
@@ -1819,6 +1955,15 @@
                 "type": "component",
                 "linktype": "component",
                 "name": "Badge",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/shared/components/button-action/button-action.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "ButtonAction",
                 "coveragePercent": 0,
                 "coverageCount": "0/1",
                 "status": "low"

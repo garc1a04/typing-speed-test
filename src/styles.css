@@ -2,7 +2,7 @@
 
 @font-face {
     font-family: 'Sora';
-    src: url('public/assets/fonts/Sora/static/Sora-Regular.ttf') format('truetype');
+    src: url('/assets/fonts/Sora/static/Sora-Regular.ttf') format('truetype');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -10,7 +10,7 @@
 
 @font-face {
     font-family: 'Sora';
-    src: url('public/assets/fonts/Sora/static/Sora-SemiBold.ttf') format('truetype');
+    src: url('/assets/fonts/Sora/static/Sora-SemiBold.ttf') format('truetype');
     font-weight: 600;
     font-style: normal;
     font-display: swap;
@@ -18,7 +18,7 @@
 
 @font-face {
     font-family: 'Sora';
-    src: url('public/assets/fonts/Sora/static/Sora-Bold.ttf') format('truetype');
+    src: url('/assets/fonts/Sora/static/Sora-Bold.ttf') format('truetype');
     font-weight: 700;
     font-style: normal;
     font-display: swap;
@@ -29,4 +29,8 @@
     font-family: 'Sora', 'Times New Roman';
     font-weight: 400;
     padding: 2rem 10rem 0rem 10rem;
+}
+
+body {
+    background-color: hsl(0, 0%, 7%)
 }

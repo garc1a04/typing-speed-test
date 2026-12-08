@@ -1,5 +1,18 @@
 <section class="typing-page">
-    <app-typing-header [wpm]="0" [accuracy]="100" [time]="'00:00'" [personalBestScore]="0"
-        (difficultyChange)="onDifficultyChange($event)" />
-    <app-typing-action />
+    <app-typing-header
+        [wpm]="engine.wpm()"
+        [accuracy]="engine.accuracy()"
+        [time]="engine.formattedTime()"
+        [personalBestScore]="0"
+        (difficultyChange)="onDifficultyChange($event)"
+        (modeChange)="onModeChange($event)"
+    />
+
+    <app-typing-start [isStarted]="isStarted()" [countdown]="engine.countdown()" (started)="onStart()">
+        <app-typing-action [change_text]="text()" [active_typing]="engine.status() === 'running'" />
+    </app-typing-start>
+    @if(isStarted()) {
+        <app-button-action class="typing-page__button-reset" (click)="onRestart()">Restart Test ⟳</app-button-action>
+    }
+
 </section>

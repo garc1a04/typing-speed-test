@@ -9,16 +9,12 @@
     transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.selector-button:hover {
-    background: transparent;
-    color: hsl(210, 100%, 65%);
-    border-color: hsl(210, 100%, 65%);
-}
-
-.selector-button:focus {
-    background: transparent;
-    color: hsl(210, 100%, 65%);
-    border-color: hsl(210, 100%, 65%);
+.selector-button:hover,
+.selector-button:focus,
+.selector-button.active {
+  background: transparent;
+  color: hsl(210, 100%, 65%);
+  border-color: hsl(210, 100%, 65%);
 }
 
 .selector-button:focus-visible {

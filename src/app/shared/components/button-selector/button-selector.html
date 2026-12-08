@@ -1,3 +1,8 @@
-<button class="selector-button">
-    <ng-content></ng-content>
+<button
+  type="button"
+  class="selector-button"
+  [class.active]="isActive()"
+  [attr.aria-pressed]="isActive()"
+>
+  <ng-content />
 </button>

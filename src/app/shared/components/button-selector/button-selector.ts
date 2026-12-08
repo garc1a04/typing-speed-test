@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
   selector: 'app-button-selector',
@@ -6,4 +6,6 @@ import { Component } from '@angular/core';
   templateUrl: './button-selector.html',
   styleUrl: './button-selector.css',
 })
-export class ButtonSelector { }
+export class ButtonSelector {
+  readonly isActive = input<boolean>(false);
+} 

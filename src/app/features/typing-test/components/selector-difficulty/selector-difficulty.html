@@ -2,11 +2,13 @@
     <span class="selector-difficult-title" selector-title> Difficulty: </span>
 
     <ng-container class="selector-difficulty-buttons" selector-buttons>
-        <app-button-selector [isActive]="selectedLevel() === 1" (click)="selectDifficulty(1)">Easy</app-button-selector>
+        <app-button-selector [isActive]="selectedLevel() === 'easy'"
+            (click)="selectDifficulty('easy')">Easy</app-button-selector>
 
-        <app-button-selector [isActive]="selectedLevel() === 2"
-            (click)="selectDifficulty(2)">Medium</app-button-selector>
+        <app-button-selector [isActive]="selectedLevel() === 'medium'"
+            (click)="selectDifficulty('medium')">Medium</app-button-selector>
 
-        <app-button-selector [isActive]="selectedLevel() === 3" (click)="selectDifficulty(3)">Hard</app-button-selector>
+        <app-button-selector [isActive]="selectedLevel() === 'hard'"
+            (click)="selectDifficulty('hard')">Hard</app-button-selector>
     </ng-container>
 </app-selector>

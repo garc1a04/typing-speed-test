@@ -2,7 +2,7 @@ import { Component, output, signal } from '@angular/core';
 import { ButtonSelector } from '../../../../shared/components/button-selector/button-selector';
 import { Selector } from '../../../../shared/components/selector/selector';
 
-export type DifficultyLevel = 1 | 2 | 3;
+export type DifficultyLevel = 'easy' | 'medium' | 'hard'
 
 @Component({
   selector: 'app-selector-difficulty',
@@ -12,7 +12,8 @@ export type DifficultyLevel = 1 | 2 | 3;
 })
 export class SelectorDifficulty {
   readonly difficultySelected = output<DifficultyLevel>();
-  protected readonly selectedLevel = signal<DifficultyLevel>(1);
+  
+  protected readonly selectedLevel = signal<DifficultyLevel>('easy');
 
   selectDifficulty(level: DifficultyLevel): void {
     this.selectedLevel.set(level);

@@ -6,12 +6,12 @@
     <section class="typing-header__data">
 
         <div class="typing-header__metrics">
-            <app-typing-metrics />
+            <app-typing-metrics [wpm]="wpm()" [accuracy]="accuracy()" [time]="time()" />
         </div>
 
         <div class="typing-header__selectors">
             <app-selector-difficulty (difficultySelected)="onDifficultyChange($event)" />
-            <app-selector-mode />
+            <app-selector-mode (modeSelected)="onModeChange($event)" />
         </div>
     </section>
 </section>

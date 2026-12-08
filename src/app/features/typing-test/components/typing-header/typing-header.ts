@@ -1,7 +1,7 @@
 import { Component, input, output } from '@angular/core';
 import { PersonalBestBadge } from '../personal-best-badge/personal-best-badge';
 import { DifficultyLevel, SelectorDifficulty } from '../selector-difficulty/selector-difficulty';
-import { SelectorMode } from '../selector-mode/selector-mode';
+import { SelectorMode, TypingMode } from '../selector-mode/selector-mode';
 import { TypingMetrics } from '../typing-metrics/typing-metrics';
 
 @Component({
@@ -16,8 +16,13 @@ export class TypingHeader {
   readonly time = input<string | number>('00:00');
   readonly personalBestScore = input.required<number>();
   readonly difficultyChange = output<DifficultyLevel>();
+  readonly modeChange = output<TypingMode>();
 
   onDifficultyChange(level: DifficultyLevel): void {
     this.difficultyChange.emit(level);
+  }
+
+  onModeChange(mode: TypingMode): void {
+    this.modeChange.emit(mode);
   }
 }

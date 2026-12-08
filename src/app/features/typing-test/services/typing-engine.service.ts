@@ -7,6 +7,7 @@ import {
   formatTime,
 } from '../utils/typing-metrics.utils';
 import { TypingTimerService } from './typing-timer.service';
+import { StorageService } from '../../../shared/services/storage.service';
 
 export type TypingStatus = 'idle' | 'countdown' | 'running' | 'finished';
 
@@ -57,9 +58,13 @@ export class TypingEngineService implements OnDestroy {
     return formatTime(this.elapsedSeconds());
   });
 
-  constructor(private readonly timer: TypingTimerService) {
+  private readonly storage;
+
+  constructor(private readonly timer: TypingTimerService, 
+    private readonly storageService: StorageService) {
     this.countdown = this.timer.countdown;
     this.elapsedSeconds = this.timer.elapsedSeconds;
+    this.storage = this.storageService;
   }
 
   loadText(text: string): void {
@@ -121,6 +126,10 @@ export class TypingEngineService implements OnDestroy {
   }
 
   private finish(): void {
+    if(this.wpm() > this.storage.get<number>('personal-best', 0)){
+      this.storage.set('personal-best', this.wpm());
+    }
+
     this.timer.stop();
     this.status.set('finished');
   }

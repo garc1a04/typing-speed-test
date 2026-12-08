@@ -7,6 +7,7 @@ import { TypingStart } from '../../components/typing-start/typing-start';
 import { TypingEngineService } from '../../services/typing-engine.service';
 import { TypingTextService } from '../../services/typing-random-text.service';
 import { ButtonAction } from '../../../../shared/components/button-action/button-action';
+import { StorageService } from '../../../../shared/services/storage.service';
 
 @Component({
   selector: 'app-typing-test',
@@ -19,8 +20,10 @@ export class TypingTest {
   protected readonly difficulty = signal<DifficultyLevel>('easy');
   protected readonly engine = inject(TypingEngineService);
   protected readonly randomText = inject(TypingTextService);
+  private readonly storage = inject(StorageService);
   protected readonly text = signal<string>('');
   protected readonly isStarted = signal(false);
+  readonly personalBest = signal(this.storage.get<number>('personal-best', 0));
 
   onDifficultyChange(level: DifficultyLevel): void {
     if (this.isStarted()) return;

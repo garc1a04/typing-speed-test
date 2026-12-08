@@ -15,24 +15,3 @@ const meta: Meta<PersonalBestBadge> = {
 
 export default meta;
 type Story = StoryObj<PersonalBestBadge>;
-
-// Cenário 1: Pontuação padrão / média
-export const Default: Story = {
-    args: {
-        score: 92,
-    },
-};
-
-// Cenário 2: Pontuação alta (Highscore)
-export const HighScore: Story = {
-    args: {
-        score: 145,
-    },
-};
-
-// Cenário 3: Pontuação inicial / baixa
-export const LowScore: Story = {
-    args: {
-        score: 25,
-    },
-};

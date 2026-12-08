@@ -1,7 +1,23 @@
 <section class="typing-start">
-    <div class="background-blur"></div>
+  <div class="typing-start-content" [class.blurred]="!isStarted() || countdown() > 0">
+    <ng-content />
+  </div>
 
-    <app-button-action class="typing-start-button">
-        Start Typing Test
-    </app-button-action>
+  @if (!isStarted()) {
+    <div
+      class="typing-start-overlay"
+      role="button"
+      tabindex="0"
+      (click)="started.emit()"
+      (keydown.enter)="started.emit()"
+      (keydown.space)="$event.preventDefault(); started.emit()"
+    >
+      <app-button-action>Start Typing Test</app-button-action>
+      <p class="typing-start-overlay__text">Or click the text and start typing</p>
+    </div>
+  } @else if (countdown() > 0) {
+    <div class="typing-start-overlay typing-start-overlay--countdown" aria-live="polite">
+      <span class="typing-start-overlay__countdown">{{ countdown() }}</span>
+    </div>
+  }
 </section>

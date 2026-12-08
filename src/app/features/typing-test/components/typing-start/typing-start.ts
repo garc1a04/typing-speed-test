@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { ButtonAction } from '../../../../shared/components/button-action/button-action';
 
 @Component({
@@ -7,4 +7,8 @@ import { ButtonAction } from '../../../../shared/components/button-action/button
   templateUrl: './typing-start.html',
   styleUrl: './typing-start.css',
 })
-export class TypingStart { }
+export class TypingStart {
+  readonly isStarted = input<boolean>(false);
+  readonly countdown = input<number>(0);
+  readonly started = output<void>();
+}

@@ -3,11 +3,12 @@
     border-left: 0;
     border-right: 0;
     padding: 1rem 0;
+    height: 60rem;
 }
 
 .typing_action__text {
     color: hsl(240, 1%, 59%);
-    font-size: 3.18rem;
+    font-size: 4.5rem;
 }
 
 .typing_action__text_type {

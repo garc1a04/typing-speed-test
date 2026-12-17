@@ -18,3 +18,9 @@
     flex-wrap: wrap;
     gap: 5rem;
 }
+
+@media (max-width: 768px) {
+    .typing-header__principal {
+    margin-bottom: 1.5rem;
+    }
+}

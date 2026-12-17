@@ -1,26 +1,49 @@
 .typing_action {
-    border: 0.1rem solid #444;
-    border-left: 0;
-    border-right: 0;
-    padding: 1rem 0;
-    height: 60rem;
+  border: 0.1rem solid #444;
+  border-left: 0;
+  border-right: 0;
+  padding: 1rem 0;
+  height: 60rem;
+  overflow: hidden;
+    overflow: hidden;
+}
+
+.typing_action__game {
+    height: 100%;
+    overflow: hidden;
 }
 
 .typing_action__text {
+    margin: 0;
     color: hsl(240, 1%, 59%);
     font-size: 4.5rem;
+    line-height: 1.4;
+    overflow-wrap: break-word;
 }
 
 .typing_action__text_type {
-    background-color: #444;
-    padding: 0rem 0.2rem;
+  background-color: #444;
+  padding: 0rem 0.2rem;
 }
 
 .is_correct {
-    color: #4caf50;
+  color: #4caf50;
 }
 
 .is_incorrect {
-    color: #f44336;
-    text-decoration: underline;
+  color: #f44336;
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .typing_action {
+    padding: 0;
+    height: 40.2rem;
+    margin-bottom: 2rem;
+  }
+
+  .typing_action__text {
+    color: hsl(240, 1%, 59%);
+    font-size: 3.3rem;
+  }
 }

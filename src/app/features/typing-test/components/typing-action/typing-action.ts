@@ -1,4 +1,4 @@
-import { Component, effect, inject, input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, input, OnInit } from '@angular/core';
 import { TypingListenerDirective } from '../../directives/typing-listener.directive';
 import { TypingEngineService } from '../../services/typing-engine.service';
 
@@ -7,11 +7,12 @@ import { TypingEngineService } from '../../services/typing-engine.service';
   imports: [TypingListenerDirective],
   templateUrl: './typing-action.html',
   styleUrl: './typing-action.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TypingAction implements OnInit {
   readonly engine = inject(TypingEngineService);
-  change_text = input<string>('');
-  active_typing = input<boolean>(false);
+  readonly change_text = input<string>('');
+  readonly active_typing = input<boolean>(false);
   
   constructor() {
     effect(() => {

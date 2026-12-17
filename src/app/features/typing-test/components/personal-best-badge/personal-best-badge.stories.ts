@@ -15,3 +15,5 @@ const meta: Meta<PersonalBestBadge> = {
 
 export default meta;
 type Story = StoryObj<PersonalBestBadge>;
+
+export const Default: Story = {};

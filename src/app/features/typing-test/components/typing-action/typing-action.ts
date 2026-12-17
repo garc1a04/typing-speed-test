@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, effect, inject, input, OnInit } from '@angular/core';
+import type { OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, input } from '@angular/core';
 import { TypingListenerDirective } from '../../directives/typing-listener.directive';
 import { TypingEngineService } from '../../services/typing-engine.service';
 

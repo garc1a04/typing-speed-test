@@ -1,4 +1,4 @@
-import { Component, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, output, signal } from '@angular/core';
 import { ButtonSelector } from '../../../../shared/components/button-selector/button-selector';
 import { Selector } from '../../../../shared/components/selector/selector';
 
@@ -9,6 +9,7 @@ export type TypingMode = 'timed' | 'passage';
   imports: [Selector, ButtonSelector],
   templateUrl: './selector-mode.html',
   styleUrl: './selector-mode.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SelectorMode {
   readonly modeSelected = output<TypingMode>();

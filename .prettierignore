@@ -1,0 +1,6 @@
+dist/
+storybook-static/
+node_modules/
+.angular/
+documentation.json
+package-lock.json

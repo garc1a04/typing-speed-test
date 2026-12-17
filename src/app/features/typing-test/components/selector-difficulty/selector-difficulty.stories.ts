@@ -4,10 +4,10 @@ import { Selector } from '../../../../shared/components/selector/selector';
 import { SelectorDifficulty } from './selector-difficulty';
 
 const meta: Meta<SelectorDifficulty> = {
-    title: 'Features/TypingTest/SelectorDifficulty',
-    component: SelectorDifficulty,
-    subcomponents: { ButtonSelector, Selector },
-    tags: ['autodocs'],
+  title: 'Features/TypingTest/SelectorDifficulty',
+  component: SelectorDifficulty,
+  subcomponents: { ButtonSelector, Selector },
+  tags: ['autodocs'],
 };
 
 export default meta;

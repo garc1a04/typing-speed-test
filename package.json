@@ -9,10 +9,22 @@
     "test": "ng test",
     "storybook": "ng run typing-speed-test:storybook",
     "build-storybook": "ng run typing-speed-test:build-storybook",
-    "lint": "eslint src"
+    "lint": "eslint src",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky"
   },
   "private": true,
   "packageManager": "npm@10.8.2",
+  "lint-staged": {
+    "*.{ts,html}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{css,scss,json,md}": [
+      "prettier --write"
+    ]
+  },
   "dependencies": {
     "@angular/common": "^21.2.0",
     "@angular/compiler": "^21.2.0",
@@ -39,7 +51,10 @@
     "@types/node": "^20",
     "angular-eslint": "^22.8.0",
     "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "husky": "^9.1.7",
     "jsdom": "^28.0.0",
+    "lint-staged": "^16.4.0",
     "prettier": "^3.8.1",
     "storybook": "^10.6.6",
     "typescript": "~5.9.2",

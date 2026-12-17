@@ -13,7 +13,7 @@ export type DifficultyLevel = 'easy' | 'medium' | 'hard';
 })
 export class SelectorDifficulty {
   readonly difficultySelected = output<DifficultyLevel>();
-  
+
   protected readonly selectedLevel = signal<DifficultyLevel>('easy');
 
   selectDifficulty(level: DifficultyLevel): void {

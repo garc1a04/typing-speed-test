@@ -1,6 +1,9 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { PersonalBestBadge } from '../personal-best-badge/personal-best-badge';
-import { type DifficultyLevel, SelectorDifficulty } from '../selector-difficulty/selector-difficulty';
+import {
+  type DifficultyLevel,
+  SelectorDifficulty,
+} from '../selector-difficulty/selector-difficulty';
 import { SelectorMode, type TypingMode } from '../selector-mode/selector-mode';
 import { TypingMetrics } from '../typing-metrics/typing-metrics';
 

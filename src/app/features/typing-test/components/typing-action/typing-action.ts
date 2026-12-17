@@ -14,17 +14,19 @@ export class TypingAction implements OnInit {
   readonly engine = inject(TypingEngineService);
   readonly change_text = input<string>('');
   readonly active_typing = input<boolean>(false);
-  
+
   constructor() {
     effect(() => {
       const text = this.change_text();
-      if(text) this.engine.loadText(text);
-    })
+      if (text) this.engine.loadText(text);
+    });
   }
 
   ngOnInit(): void {
     if (!this.change_text() && !this.engine.text()) {
-      this.engine.loadText("The archaeological expedition unearthed artifacts that complicated prevailing theories about Bronze Age trade networks. Obsidian from Anatolia, lapis lazuli from Afghanistan, and amber from the Baltic—all discovered in a single Mycenaean tomb—suggested commercial connections far more extensive than previously hypothesized. \"We've underestimated ancient peoples' navigational capabilities and their appetite for luxury goods,\" the lead researcher observed. \"Globalization isn't as modern as we assume.\"");
+      this.engine.loadText(
+        'The archaeological expedition unearthed artifacts that complicated prevailing theories about Bronze Age trade networks. Obsidian from Anatolia, lapis lazuli from Afghanistan, and amber from the Baltic—all discovered in a single Mycenaean tomb—suggested commercial connections far more extensive than previously hypothesized. "We\'ve underestimated ancient peoples\' navigational capabilities and their appetite for luxury goods," the lead researcher observed. "Globalization isn\'t as modern as we assume."',
+      );
     }
   }
 }

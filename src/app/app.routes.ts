@@ -4,9 +4,7 @@ export const routes: Routes = [
   {
     path: '',
     loadChildren: () =>
-      import('./features/typing-test/typing-test.routes').then(
-        (m) => m.TYPING_TEST_ROUTES,
-      ),
+      import('./features/typing-test/typing-test.routes').then((m) => m.TYPING_TEST_ROUTES),
   },
   {
     path: '**',

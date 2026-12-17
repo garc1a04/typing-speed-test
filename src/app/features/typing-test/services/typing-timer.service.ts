@@ -1,4 +1,4 @@
-import type { OnDestroy} from '@angular/core';
+import type { OnDestroy } from '@angular/core';
 import { Injectable, signal } from '@angular/core';
 
 @Injectable({ providedIn: 'root' })

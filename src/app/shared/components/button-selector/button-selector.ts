@@ -9,4 +9,4 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 })
 export class ButtonSelector {
   readonly isActive = input<boolean>(false);
-} 
+}

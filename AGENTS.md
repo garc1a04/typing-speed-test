@@ -4,7 +4,7 @@ Aplicação web de **teste de velocidade de digitação** (desafio do **Frontend
 
 ## Stack
 
-- **Framework:** Angular (TypeScript, modo *zoneless*)
+- **Framework:** Angular (TypeScript, modo _zoneless_)
 - **Documentação de componentes:** Storybook (com acessibilidade e docs)
 - **Testes:** Vitest (`npm test`)
 - **Formatação:** Prettier

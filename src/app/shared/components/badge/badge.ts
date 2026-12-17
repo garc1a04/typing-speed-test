@@ -7,6 +7,4 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   styleUrl: './badge.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Badge {
-
-}
+export class Badge {}

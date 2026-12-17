@@ -1,4 +1,4 @@
-import type { OnDestroy} from '@angular/core';
+import type { OnDestroy } from '@angular/core';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import type { TypingMode } from '../components/selector-mode/selector-mode';
 import {
@@ -40,20 +40,16 @@ export class TypingEngineService implements OnDestroy {
       (this.text().length > 0 && this.currentIndex() >= this.text().length),
   );
 
-  readonly correctCharsCount = computed(() =>
-    countCorrectChars(this.typed(), this.characters()),
-  );
+  readonly correctCharsCount = computed(() => countCorrectChars(this.typed(), this.characters()));
 
   readonly accuracy = computed(() =>
     calculateAccuracy(this.correctKeystrokes(), this.totalKeystrokes()),
   );
 
-  readonly wpm = computed(() =>
-    calculateWpm(this.correctCharsCount(), this.elapsedSeconds()),
-  );
+  readonly wpm = computed(() => calculateWpm(this.correctCharsCount(), this.elapsedSeconds()));
 
   readonly formattedTime = computed(() => {
-    if(this.mode() === 'timed'){
+    if (this.mode() === 'timed') {
       const seconds = Math.max(0, TIMED_MODE_SECONDS - this.elapsedSeconds());
       return formatTime(seconds);
     }
@@ -122,7 +118,7 @@ export class TypingEngineService implements OnDestroy {
   }
 
   private finish(): void {
-    if(this.wpm() > this.storage.get<number>('personal-best', 0)){
+    if (this.wpm() > this.storage.get<number>('personal-best', 0)) {
       this.storage.set('personal-best', this.wpm());
     }
 

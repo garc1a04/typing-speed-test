@@ -5,9 +5,7 @@ import { themes } from 'storybook/theming';
 const preview: Preview = {
   decorators: [
     applicationConfig({
-      providers: [
-        provideZonelessChangeDetection(),
-      ],
+      providers: [provideZonelessChangeDetection()],
     }),
   ],
   parameters: {

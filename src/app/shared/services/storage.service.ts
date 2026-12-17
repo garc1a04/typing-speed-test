@@ -21,7 +21,7 @@ export class StorageService {
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch {
-        console.error(`Failed to set item in localStorage for key: ${key}`);
+      console.error(`Failed to set item in localStorage for key: ${key}`);
     }
   }
 

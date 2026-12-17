@@ -1,5 +1,5 @@
-import { computed, Injectable, OnDestroy, signal } from '@angular/core';
-import { TypingMode } from '../components/selector-mode/selector-mode';
+import { computed, inject, Injectable, OnDestroy, signal } from '@angular/core';
+import type { TypingMode } from '../components/selector-mode/selector-mode';
 import {
   calculateAccuracy,
   calculateWpm,
@@ -21,11 +21,13 @@ export class TypingEngineService implements OnDestroy {
   private readonly totalKeystrokes = signal(0);
   private readonly correctKeystrokes = signal(0);
 
+  private readonly timer = inject(TypingTimerService);
+
   readonly mode = signal<TypingMode>('timed');
   readonly status = signal<TypingStatus>('idle');
 
-  readonly countdown;
-  readonly elapsedSeconds;
+  readonly countdown = this.timer.countdown;
+  readonly elapsedSeconds = this.timer.elapsedSeconds;
 
   readonly characters = computed(() => this.text().split(''));
   readonly currentIndex = computed(() => this.typed().length);
@@ -58,14 +60,7 @@ export class TypingEngineService implements OnDestroy {
     return formatTime(this.elapsedSeconds());
   });
 
-  private readonly storage;
-
-  constructor(private readonly timer: TypingTimerService, 
-    private readonly storageService: StorageService) {
-    this.countdown = this.timer.countdown;
-    this.elapsedSeconds = this.timer.elapsedSeconds;
-    this.storage = this.storageService;
-  }
+  private readonly storage = inject(StorageService);
 
   loadText(text: string): void {
     this.text.set(text);

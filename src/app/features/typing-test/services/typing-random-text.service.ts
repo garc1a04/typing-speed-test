@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { DifficultyLevel } from '../components/selector-difficulty/selector-difficulty';
+import type { DifficultyLevel } from '../components/selector-difficulty/selector-difficulty';
 
 interface TypingPassage {
   id: string;

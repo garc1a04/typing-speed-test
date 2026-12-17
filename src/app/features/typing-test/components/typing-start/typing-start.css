@@ -1,0 +1,42 @@
+.typing-start {
+  display: grid;
+}
+
+.typing-start-content,
+.typing-start-overlay {
+  grid-area: 1 / 1;
+}
+
+.typing-start-content.blurred {
+  filter: blur(9px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.typing-start-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6rem;
+  z-index: 1;
+  cursor: pointer;
+}
+
+.typing-start-overlay--countdown {
+  cursor: default;
+}
+
+.typing-start-overlay__countdown {
+  color: hsl(214, 100%, 55%);
+  font-size: 6.4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.typing-start-overlay__text {
+  margin: 0;
+  color: white;
+  font-size: 2rem;
+  text-align: center;
+}

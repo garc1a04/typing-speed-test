@@ -1,25 +1,25 @@
 .typing-metrics {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-    font-size: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  font-size: 2rem;
 }
 
-.typing-metrics>*:not(:last-child) {
-    border-right: 1px solid #444;
-    padding-right: 1.5rem;
+.typing-metrics > *:not(:last-child) {
+  border-right: 1px solid #444;
+  padding-right: 1.5rem;
 }
 
 .typing-metrics-title {
-    color: hsl(240, 3%, 46%);
+  color: hsl(240, 3%, 46%);
 }
 
 .typing-metrics-value {
-    font-weight: bold;
-    color: white;
+  font-weight: bold;
+  color: white;
 }
 
 .typing-metrics-line {
-    color: hsl(240, 3%, 46%);
-    height: 1rem;
+  color: hsl(240, 3%, 46%);
+  height: 1rem;
 }

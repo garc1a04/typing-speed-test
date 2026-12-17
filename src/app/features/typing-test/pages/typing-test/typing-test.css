@@ -1,0 +1,12 @@
+.typing-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.typing-page__button-reset {
+  --btn-bg: hsl(0, 0%, 100%);
+  --btn-bg-hover: hsl(0, 0%, 22%);
+  --btn-color: rgb(0, 0, 0);
+  margin-top: 4rem;
+  align-self: center;
+}

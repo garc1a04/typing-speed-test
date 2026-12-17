@@ -1,5 +1,8 @@
 # See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
 
+# Node.js
+package-lock.json
+
 # Compiled output
 /dist
 /tmp
@@ -48,3 +51,8 @@ Thumbs.db
 *storybook.log
 storybook-static
 src/stories
+
+# Agents
+GEMINI.md
+.agents
+skills-lock.json

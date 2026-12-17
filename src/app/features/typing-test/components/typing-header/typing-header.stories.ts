@@ -6,16 +6,16 @@ import { TypingMetrics } from '../typing-metrics/typing-metrics';
 import { TypingHeader } from './typing-header';
 
 const meta: Meta<TypingHeader> = {
-    title: 'Features/TypingTest/TypingHeader',
-    subcomponents: { PersonalBestBadge, SelectorDifficulty, SelectorMode, TypingMetrics },
-    component: TypingHeader,
-    tags: ['autodocs'],
+  title: 'Features/TypingTest/TypingHeader',
+  subcomponents: { PersonalBestBadge, SelectorDifficulty, SelectorMode, TypingMetrics },
+  component: TypingHeader,
+  tags: ['autodocs'],
 };
 
 export default meta;
 type Story = StoryObj<TypingHeader>;
 export const Default: Story = {
-    args: {
-        personalBestScore: 95,
-    },
+  args: {
+    personalBestScore: 95,
+  },
 };

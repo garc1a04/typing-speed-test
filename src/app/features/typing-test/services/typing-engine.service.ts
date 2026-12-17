@@ -1,28 +1,106 @@
-import { computed, Injectable, signal } from '@angular/core';
+import type { OnDestroy } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
+import type { TypingMode } from '../components/selector-mode/selector-mode';
+import {
+  calculateAccuracy,
+  calculateWpm,
+  countCorrectChars,
+  formatTime,
+} from '../utils/typing-metrics.utils';
+import { TypingTimerService } from './typing-timer.service';
+import { StorageService } from '../../../shared/services/storage.service';
 
-@Injectable()
-export class TypingEngineService {
-  private readonly text = signal('');
+export type TypingStatus = 'idle' | 'countdown' | 'running' | 'finished';
+
+const TIMED_MODE_SECONDS = 60;
+const START_DELAY_SECONDS = 3;
+
+@Injectable({ providedIn: 'root' })
+export class TypingEngineService implements OnDestroy {
+  readonly text = signal('');
   private readonly typed = signal('');
+  private readonly totalKeystrokes = signal(0);
+  private readonly correctKeystrokes = signal(0);
+
+  private readonly timer = inject(TypingTimerService);
+
+  readonly mode = signal<TypingMode>('timed');
+  readonly status = signal<TypingStatus>('idle');
+
+  readonly countdown = this.timer.countdown;
+  readonly elapsedSeconds = this.timer.elapsedSeconds;
 
   readonly characters = computed(() => this.text().split(''));
   readonly currentIndex = computed(() => this.typed().length);
   readonly typedText = this.typed.asReadonly();
 
   readonly isFinished = computed(
-    () => this.text().length > 0 && this.currentIndex() >= this.text().length
+    () =>
+      this.status() === 'finished' ||
+      (this.text().length > 0 && this.currentIndex() >= this.text().length),
   );
+
+  readonly correctCharsCount = computed(() => countCorrectChars(this.typed(), this.characters()));
+
+  readonly accuracy = computed(() =>
+    calculateAccuracy(this.correctKeystrokes(), this.totalKeystrokes()),
+  );
+
+  readonly wpm = computed(() => calculateWpm(this.correctCharsCount(), this.elapsedSeconds()));
+
+  readonly formattedTime = computed(() => {
+    if (this.mode() === 'timed') {
+      const seconds = Math.max(0, TIMED_MODE_SECONDS - this.elapsedSeconds());
+      return formatTime(seconds);
+    }
+
+    return formatTime(this.elapsedSeconds());
+  });
+
+  private readonly storage = inject(StorageService);
 
   loadText(text: string): void {
     this.text.set(text);
-    this.typed.set('');
+    this.resetTypingState();
+  }
+
+  setMode(mode: TypingMode): void {
+    this.mode.set(mode);
+  }
+
+  startWithDelay(): void {
+    this.resetTypingState();
+    this.status.set('countdown');
+
+    this.timer.startCountdown(START_DELAY_SECONDS, () => {
+      this.status.set('running');
+      this.timer.startElapsed((elapsed) => {
+        if (this.mode() === 'timed' && elapsed >= TIMED_MODE_SECONDS) {
+          this.finish();
+        }
+      });
+    });
   }
 
   registerKey(key: string): void {
-    if (this.isFinished()) return;
+    if (this.status() !== 'running' || this.isFinished()) return;
+
+    if (key === 'Backspace') {
+      this.typed.update((prev) => prev.slice(0, -1));
+      return;
+    }
 
     if (key.length === 1) {
+      const expected = this.characters()[this.currentIndex()];
+      this.totalKeystrokes.update((n) => n + 1);
+      if (key === expected) {
+        this.correctKeystrokes.update((n) => n + 1);
+      }
       this.typed.update((prev) => prev + key);
+
+      if (this.currentIndex() >= this.text().length && this.text().length > 0) {
+        this.finish();
+      }
     }
   }
 
@@ -31,9 +109,31 @@ export class TypingEngineService {
   }
 
   reset(newText?: string): void {
+    this.timer.reset();
     if (newText !== undefined) {
       this.text.set(newText);
     }
+    this.status.set('idle');
+    this.resetTypingState();
+  }
+
+  private finish(): void {
+    if (this.wpm() > this.storage.get<number>('personal-best', 0)) {
+      this.storage.set('personal-best', this.wpm());
+    }
+
+    this.timer.stop();
+    this.status.set('finished');
+  }
+
+  private resetTypingState(): void {
     this.typed.set('');
+    this.totalKeystrokes.set(0);
+    this.correctKeystrokes.set(0);
+    this.timer.elapsedSeconds.set(0);
+  }
+
+  ngOnDestroy(): void {
+    this.timer.stop();
   }
 }

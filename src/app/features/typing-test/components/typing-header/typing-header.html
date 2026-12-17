@@ -1,17 +1,16 @@
 <section class="typing-header">
-    <section class="typing-header__principal">
-        <img src="assets/images/logo-large.svg">
-        <app-personal-best-badge [score]="personalBestScore()" />
-    </section>
-    <section class="typing-header__data">
+  <section class="typing-header__principal">
+    <img src="assets/images/logo-large.svg" alt="Typing Speed Test" />
+    <app-personal-best-badge [score]="personalBestScore()" />
+  </section>
+  <section class="typing-header__data">
+    <div class="typing-header__metrics">
+      <app-typing-metrics [wpm]="wpm()" [accuracy]="accuracy()" [time]="time()" />
+    </div>
 
-        <div class="typing-header__metrics">
-            <app-typing-metrics />
-        </div>
-
-        <div class="typing-header__selectors">
-            <app-selector-difficulty (difficultySelected)="onDifficultyChange($event)" />
-            <app-selector-mode />
-        </div>
-    </section>
+    <div class="typing-header__selectors">
+      <app-selector-difficulty (difficultySelected)="onDifficultyChange($event)" />
+      <app-selector-mode (modeSelected)="onModeChange($event)" />
+    </div>
+  </section>
 </section>

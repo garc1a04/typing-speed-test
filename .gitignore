@@ -48,3 +48,8 @@ Thumbs.db
 *storybook.log
 storybook-static
 src/stories
+
+# Agents
+GEMINI.md
+.agents
+skills-lock.json

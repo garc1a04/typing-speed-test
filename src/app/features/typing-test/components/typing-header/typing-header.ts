@@ -1,7 +1,7 @@
-import { Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { PersonalBestBadge } from '../personal-best-badge/personal-best-badge';
-import { DifficultyLevel, SelectorDifficulty } from '../selector-difficulty/selector-difficulty';
-import { SelectorMode, TypingMode } from '../selector-mode/selector-mode';
+import { type DifficultyLevel, SelectorDifficulty } from '../selector-difficulty/selector-difficulty';
+import { SelectorMode, type TypingMode } from '../selector-mode/selector-mode';
 import { TypingMetrics } from '../typing-metrics/typing-metrics';
 
 @Component({
@@ -9,6 +9,7 @@ import { TypingMetrics } from '../typing-metrics/typing-metrics';
   imports: [PersonalBestBadge, SelectorDifficulty, SelectorMode, TypingMetrics],
   templateUrl: './typing-header.html',
   styleUrl: './typing-header.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TypingHeader {
   readonly wpm = input<number>(0);

@@ -1,6 +1,6 @@
-import { Component, inject, signal } from '@angular/core';
-import { DifficultyLevel } from '../../components/selector-difficulty/selector-difficulty';
-import { TypingMode } from '../../components/selector-mode/selector-mode';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import type { DifficultyLevel } from '../../components/selector-difficulty/selector-difficulty';
+import type { TypingMode } from '../../components/selector-mode/selector-mode';
 import { TypingAction } from '../../components/typing-action/typing-action';
 import { TypingHeader } from '../../components/typing-header/typing-header';
 import { TypingStart } from '../../components/typing-start/typing-start';
@@ -15,6 +15,7 @@ import { StorageService } from '../../../../shared/services/storage.service';
   providers: [TypingTextService],
   templateUrl: './typing-test.html',
   styleUrl: './typing-test.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TypingTest {
   protected readonly difficulty = signal<DifficultyLevel>('easy');

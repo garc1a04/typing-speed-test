@@ -34,3 +34,8 @@
 body {
   background-color: hsl(0, 0%, 7%);
 }
+@media (max-width: 768px) {
+  :root {
+    padding: 2rem 1rem 0rem 1rem;
+  }
+}

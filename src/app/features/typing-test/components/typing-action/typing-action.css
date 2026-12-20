@@ -1,14 +1,34 @@
 .typing_action {
+  position: relative;
   border: 0.1rem solid #444;
   border-left: 0;
   border-right: 0;
   padding: 1rem 0;
   height: 60rem;
+  overflow: hidden;
+}
+
+.typing_action__input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 1px;
+  height: 1px;
+  border: 0;
+  padding: 0;
+}
+
+.typing_action__game {
+  height: 100%;
+  overflow: hidden;
 }
 
 .typing_action__text {
+  margin: 0;
   color: hsl(240, 1%, 59%);
   font-size: 4.5rem;
+  line-height: 1.4;
+  overflow-wrap: break-word;
 }
 
 .typing_action__text_type {
@@ -23,4 +43,17 @@
 .is_incorrect {
   color: #f44336;
   text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .typing_action {
+    padding: 0;
+    height: 40.2rem;
+    margin-bottom: 2rem;
+  }
+
+  .typing_action__text {
+    color: hsl(240, 1%, 59%);
+    font-size: 3.3rem;
+  }
 }

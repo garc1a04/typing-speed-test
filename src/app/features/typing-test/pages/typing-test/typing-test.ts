@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal, viewChild } from '@angular/core';
 import type { DifficultyLevel } from '../../components/selector-difficulty/selector-difficulty';
 import type { TypingMode } from '../../components/selector-mode/selector-mode';
 import { TypingAction } from '../../components/typing-action/typing-action';
@@ -25,6 +25,7 @@ export class TypingTest {
   protected readonly text = signal<string>('');
   protected readonly isStarted = signal(false);
   readonly personalBest = signal(this.storage.get<number>('personal-best', 0));
+  private readonly typingAction = viewChild(TypingAction);
 
   onDifficultyChange(level: DifficultyLevel): void {
     if (this.isStarted()) return;
@@ -39,6 +40,7 @@ export class TypingTest {
   async onStart(): Promise<void> {
     if (this.isStarted()) return;
     this.isStarted.set(true);
+    this.typingAction()?.focusInput();
     const text = await this.randomText.loadText(this.difficulty());
     this.text.set(text);
     this.engine.loadText(text);

@@ -2,3 +2,9 @@
   font-size: 2rem;
   color: hsl(240, 3%, 46%);
 }
+
+@media (max-width: 768px) {
+  .selector-mode-title {
+    font-size: 1.8rem;
+  }
+}

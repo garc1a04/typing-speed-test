@@ -1,6 +1,9 @@
 <section class="typing-header">
   <section class="typing-header__principal">
-    <img src="assets/images/logo-large.svg" alt="Typing Speed Test" />
+    <picture>
+      <source media="(min-width: 768px)" srcset="assets/images/logo-large.svg" />
+      <img src="assets/images/logo-small.svg" alt="Typing Speed Test" />
+    </picture>
     <app-personal-best-badge [score]="personalBestScore()" />
   </section>
   <section class="typing-header__data">

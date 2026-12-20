@@ -53,6 +53,6 @@ storybook-static
 src/stories
 
 # Agents
-GEMINI.md
+GEMINI*.md
 .agents
 skills-lock.json

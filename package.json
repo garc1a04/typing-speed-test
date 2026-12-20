@@ -9,7 +9,8 @@
     "test": "ng test",
     "storybook": "ng run typing-speed-test:storybook",
     "build-storybook": "ng run typing-speed-test:build-storybook",
-    "lint": "ng lint"
+    "lint": "ng lint",
+    "format:check": "prettier --check ."
   },
   "private": true,
   "packageManager": "npm@10.8.2",

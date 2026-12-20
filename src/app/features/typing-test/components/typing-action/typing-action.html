@@ -1,4 +1,21 @@
-<section class="typing_action" appTypingListenerDirective (keyPressed)="engine.registerKey($event)">
+<section
+  class="typing_action"
+  appTypingListenerDirective
+  (keyPressed)="engine.registerKey($event)"
+  (click)="focusInput()"
+>
+  <input
+    #hiddenInput
+    type="text"
+    class="typing_action__input"
+    autocomplete="off"
+    autocorrect="off"
+    autocapitalize="off"
+    spellcheck="false"
+    aria-label="Typing input"
+    (input)="onInput($event)"
+    (keydown.backspace)="onBackspace($event)"
+  />
   <div #gameContainer class="typing_action__game">
     @if (active_typing()) {
       <p class="typing_action__text">

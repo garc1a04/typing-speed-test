@@ -24,6 +24,7 @@ export class TypingAction implements OnInit {
   readonly change_text = input<string>('');
   readonly active_typing = input<boolean>(false);
 
+  private readonly hiddenInput = viewChild<ElementRef<HTMLInputElement>>('hiddenInput');
   private readonly gameContainer = viewChild<ElementRef<HTMLElement>>('gameContainer');
   private readonly charElements = viewChildren<ElementRef<HTMLSpanElement>>('charEl');
 
@@ -54,5 +55,25 @@ export class TypingAction implements OnInit {
         'The archaeological expedition unearthed artifacts that complicated prevailing theories about Bronze Age trade networks. Obsidian from Anatolia, lapis lazuli from Afghanistan, and amber from the Baltic—all discovered in a single Mycenaean tomb—suggested commercial connections far more extensive than previously hypothesized. "We\'ve underestimated ancient peoples\' navigational capabilities and their appetite for luxury goods," the lead researcher observed. "Globalization isn\'t as modern as we assume."',
       );
     }
+  }
+
+  focusInput(): void {
+    this.hiddenInput()?.nativeElement.focus({ preventScroll: true });
+  }
+
+  onInput(event: Event): void {
+    const inputEl = event.target as HTMLInputElement;
+    const value = inputEl.value;
+    if (!value) return;
+
+    for (const char of value) {
+      this.engine.registerKey(char);
+    }
+    inputEl.value = '';
+  }
+
+  onBackspace(event: Event): void {
+    event.preventDefault();
+    this.engine.registerKey('Backspace');
   }
 }

@@ -1,0 +1,149 @@
+.typing-header__principal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 5rem;
+}
+
+.typing-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.6rem;
+  padding: 3.2rem 1.6rem;
+  animation: result-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.typing-result__icon {
+  width: 6.4rem;
+  height: 6.4rem;
+  animation: result-icon-pop 500ms cubic-bezier(0.34, 1.56, 0.64, 1) 80ms both;
+}
+
+.typing-result__title {
+  margin: 0;
+  color: white;
+  font-size: 3.2rem;
+  font-weight: 700;
+}
+
+.typing-result__subtitle {
+  margin: 0;
+  color: hsl(240, 4%, 58%);
+  font-size: 1.6rem;
+}
+
+.typing-result__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6rem;
+  width: 100%;
+  max-width: 54rem;
+  margin: 1.6rem 0;
+}
+
+.typing-result__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 1.6rem;
+  border: 0.1rem solid hsl(240, 3%, 26%);
+  border-radius: 0.8rem;
+  background-color: hsl(0, 0%, 10%);
+  animation: result-card-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.typing-result__card:nth-child(1) {
+  animation-delay: 120ms;
+}
+
+.typing-result__card:nth-child(2) {
+  animation-delay: 200ms;
+}
+
+.typing-result__card:nth-child(3) {
+  animation-delay: 280ms;
+}
+
+.typing-result app-button-action {
+  animation: result-enter 360ms cubic-bezier(0.22, 1, 0.36, 1) 320ms both;
+}
+
+.typing-result__label {
+  color: hsl(240, 4%, 58%);
+  font-size: 1.6rem;
+}
+
+.typing-result__value {
+  color: white;
+  font-size: 2.4rem;
+  font-weight: 700;
+}
+
+.typing-result__value--accuracy {
+  color: #f44336;
+}
+
+.typing-result__correct {
+  color: #4caf50;
+}
+
+.typing-result__incorrect {
+  color: #f44336;
+}
+
+@media (max-width: 600px) {
+  .typing-result__stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes result-enter {
+  from {
+    opacity: 0;
+    translate: 0 1.6rem;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes result-icon-pop {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes result-card-enter {
+  from {
+    opacity: 0;
+    translate: 0 1.2rem;
+    scale: 0.97;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing-result,
+  .typing-result__icon,
+  .typing-result__card,
+  .typing-result app-button-action {
+    animation: none;
+  }
+}

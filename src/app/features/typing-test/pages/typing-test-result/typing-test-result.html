@@ -1,0 +1,53 @@
+<section>
+  <app-typing-header [personalBestScore]="personalBestScore()" [showControls]="false" />
+
+  <section class="typing-result" aria-labelledby="result-title">
+    <img
+      class="typing-result__icon"
+      [src]="
+        isNewPersonalBest() ? 'assets/images/icon-new-pb.svg' : 'assets/images/icon-completed.svg'
+      "
+      alt=""
+      width="64"
+      height="64"
+    />
+
+    <h1 id="result-title" class="typing-result__title">
+      {{ isNewPersonalBest() ? 'High Score Smashed!' : 'Test Complete!' }}
+    </h1>
+
+    <p class="typing-result__subtitle">
+      {{
+        isNewPersonalBest()
+          ? 'You just set a new personal best. Keep pushing!'
+          : 'Solid run. Keep practicing to beat your high score.'
+      }}
+    </p>
+
+    <div class="typing-result__stats">
+      <div class="typing-result__card">
+        <span class="typing-result__label">WPM:</span>
+        <strong class="typing-result__value">{{ wpm() }}</strong>
+      </div>
+
+      <div class="typing-result__card">
+        <span class="typing-result__label">Accuracy:</span>
+        <strong class="typing-result__value typing-result__value--accuracy"
+          >{{ accuracy() }}%</strong
+        >
+      </div>
+
+      <div class="typing-result__card">
+        <span class="typing-result__label">Characters:</span>
+        <strong class="typing-result__value">
+          <span class="typing-result__correct">{{ correctChars() }}</span
+          >/<span class="typing-result__incorrect">{{ incorrectChars() }}</span>
+        </strong>
+      </div>
+    </div>
+
+    <app-button-action (click)="onRestart()">
+      {{ isNewPersonalBest() ? 'Beat this score!' : 'Go Again' }}</app-button-action
+    >
+  </section>
+</section>

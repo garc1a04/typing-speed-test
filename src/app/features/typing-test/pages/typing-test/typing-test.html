@@ -1,23 +1,35 @@
-<section class="typing-page">
-  <app-typing-header
+@if (engine.status() === 'finished') {
+  <app-typing-test-result
     [wpm]="engine.wpm()"
     [accuracy]="engine.accuracy()"
-    [time]="engine.formattedTime()"
-    [personalBestScore]="0"
-    (difficultyChange)="onDifficultyChange($event)"
-    (modeChange)="onModeChange($event)"
+    [correctChars]="engine.correctCharsCount()"
+    [incorrectChars]="engine.incorrectCharsCount()"
+    [isNewPersonalBest]="engine.isNewPersonalBest()"
+    [personalBestScore]="engine.personalBest()"
+    (restart)="onRestart()"
   />
+} @else {
+  <section class="typing-page">
+    <app-typing-header
+      [wpm]="engine.wpm()"
+      [accuracy]="engine.accuracy()"
+      [time]="engine.formattedTime()"
+      [personalBestScore]="engine.personalBest()"
+      (difficultyChange)="onDifficultyChange($event)"
+      (modeChange)="onModeChange($event)"
+    />
 
-  <app-typing-start
-    [isStarted]="isStarted()"
-    [countdown]="engine.countdown()"
-    (started)="onStart()"
-  >
-    <app-typing-action [change_text]="text()" [active_typing]="engine.status() === 'running'" />
-  </app-typing-start>
-  @if (isStarted()) {
-    <app-button-action class="typing-page__button-reset" (click)="onRestart()"
-      >Restart Test ⟳</app-button-action
+    <app-typing-start
+      [isStarted]="isStarted()"
+      [countdown]="engine.countdown()"
+      (started)="onStart()"
     >
-  }
-</section>
+      <app-typing-action [change_text]="text()" [active_typing]="engine.status() === 'running'" />
+    </app-typing-start>
+    @if (isStarted()) {
+      <app-button-action class="typing-page__button-reset" (click)="onRestart()"
+        >Restart Test ⟳</app-button-action
+      >
+    }
+  </section>
+}

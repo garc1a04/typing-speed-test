@@ -23,9 +23,12 @@ export class TypingEngineService implements OnDestroy {
   private readonly correctKeystrokes = signal(0);
 
   private readonly timer = inject(TypingTimerService);
+  private readonly storage = inject(StorageService);
 
   readonly mode = signal<TypingMode>('timed');
   readonly status = signal<TypingStatus>('idle');
+  readonly personalBest = signal(this.storage.get<number>('personal-best', 0));
+  readonly isNewPersonalBest = signal(false);
 
   readonly countdown = this.timer.countdown;
   readonly elapsedSeconds = this.timer.elapsedSeconds;
@@ -41,6 +44,9 @@ export class TypingEngineService implements OnDestroy {
   );
 
   readonly correctCharsCount = computed(() => countCorrectChars(this.typed(), this.characters()));
+  readonly incorrectCharsCount = computed(() =>
+    Math.max(0, this.currentIndex() - this.correctCharsCount()),
+  );
 
   readonly accuracy = computed(() =>
     calculateAccuracy(this.correctKeystrokes(), this.totalKeystrokes()),
@@ -56,8 +62,6 @@ export class TypingEngineService implements OnDestroy {
 
     return formatTime(this.elapsedSeconds());
   });
-
-  private readonly storage = inject(StorageService);
 
   loadText(text: string): void {
     this.text.set(text);
@@ -118,8 +122,13 @@ export class TypingEngineService implements OnDestroy {
   }
 
   private finish(): void {
-    if (this.wpm() > this.storage.get<number>('personal-best', 0)) {
-      this.storage.set('personal-best', this.wpm());
+    const currentWpm = this.wpm();
+    const isNewRecord = currentWpm > this.personalBest();
+    this.isNewPersonalBest.set(isNewRecord);
+
+    if (isNewRecord) {
+      this.personalBest.set(currentWpm);
+      this.storage.set('personal-best', currentWpm);
     }
 
     this.timer.stop();
@@ -130,6 +139,7 @@ export class TypingEngineService implements OnDestroy {
     this.typed.set('');
     this.totalKeystrokes.set(0);
     this.correctKeystrokes.set(0);
+    this.isNewPersonalBest.set(false);
     this.timer.elapsedSeconds.set(0);
   }
 

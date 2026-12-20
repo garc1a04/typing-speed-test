@@ -19,6 +19,7 @@ export class TypingHeader {
   readonly accuracy = input<number>(100);
   readonly time = input<string | number>('00:00');
   readonly personalBestScore = input.required<number>();
+  readonly showControls = input<boolean>(true);
   readonly difficultyChange = output<DifficultyLevel>();
   readonly modeChange = output<TypingMode>();
 

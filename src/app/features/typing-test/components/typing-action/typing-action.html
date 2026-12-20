@@ -1,15 +1,36 @@
-<section class="typing_action" appTypingListenerDirective (keyPressed)="engine.registerKey($event)">
-    <div class="typing_action__game">
-        @if (active_typing()) {
-            <p class="typing_action__text">
-                @for (char of engine.characters(); track $index) {
-                <span [class.typing_action__text_type]="$index === engine.currentIndex()"
-                    [class.is_correct]="$index < engine.currentIndex() && engine.isCharCorrect($index)"
-                    [class.is_incorrect]="$index < engine.currentIndex() && !engine.isCharCorrect($index)">{{ char }}</span>
-                }
-            </p>
-        } @else {
-            <p class="typing_action__text">{{engine.text()}}</p>
+<section
+  class="typing_action"
+  appTypingListenerDirective
+  (keyPressed)="engine.registerKey($event)"
+  (click)="focusInput()"
+>
+  <input
+    #hiddenInput
+    type="text"
+    class="typing_action__input"
+    autocomplete="off"
+    autocorrect="off"
+    autocapitalize="off"
+    spellcheck="false"
+    aria-label="Typing input"
+    (input)="onInput($event)"
+    (keydown.backspace)="onBackspace($event)"
+  />
+  <div #gameContainer class="typing_action__game">
+    @if (active_typing()) {
+      <p class="typing_action__text">
+        @for (char of engine.characters(); track $index) {
+          <span
+            #charEl
+            [class.typing_action__text_type]="$index === engine.currentIndex()"
+            [class.is_correct]="$index < engine.currentIndex() && engine.isCharCorrect($index)"
+            [class.is_incorrect]="$index < engine.currentIndex() && !engine.isCharCorrect($index)"
+            >{{ char }}</span
+          >
         }
-    </div>
+      </p>
+    } @else {
+      <p class="typing_action__text">{{ engine.text() }}</p>
+    }
+  </div>
 </section>

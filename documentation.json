@@ -2,13 +2,60 @@
     "pipes": [],
     "interfaces": [
         {
+            "name": "DropdownOption",
+            "id": "interface-DropdownOption-4f00c8aa6555c2aca29ed1cf1e9d25f2f51934ed9f95acfad53f994aa7a99a95043f56b54eb350e40e3ba44a61a1e1ef1bc73bc9fac6a4a4ca8e4e6d56656337",
+            "file": "src/app/shared/components/dropdown/dropdown.ts",
+            "deprecated": false,
+            "deprecationMessage": "",
+            "type": "interface",
+            "sourceCode": "import {\n  ChangeDetectionStrategy,\n  Component,\n  computed,\n  ElementRef,\n  inject,\n  input,\n  output,\n  signal,\n} from '@angular/core';\n\nexport interface DropdownOption<T extends string = string> {\n  label: string;\n  value: T;\n}\n\n@Component({\n  selector: 'app-dropdown',\n  templateUrl: './dropdown.html',\n  styleUrl: './dropdown.css',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  host: {\n    '(document:click)': 'onDocumentClick($event)',\n    '(document:keydown.escape)': 'close()',\n  },\n})\nexport class Dropdown {\n  private readonly elementRef = inject(ElementRef<HTMLElement>);\n\n  readonly options = input.required<readonly DropdownOption[]>();\n  readonly selected = input.required<string>();\n  readonly selectedChange = output<string>();\n\n  protected readonly isOpen = signal(false);\n  protected readonly selectedLabel = computed(\n    () => this.options().find((opt) => opt.value === this.selected())?.label ?? this.selected(),\n  );\n\n  toggle(): void {\n    this.isOpen.update((open) => !open);\n  }\n\n  select(value: string): void {\n    this.selectedChange.emit(value);\n    this.isOpen.set(false);\n  }\n\n  close(): void {\n    this.isOpen.set(false);\n  }\n\n  protected onDocumentClick(event: MouseEvent): void {\n    if (!this.elementRef.nativeElement.contains(event.target as Node)) {\n      this.close();\n    }\n  }\n}\n",
+            "displayName": "DropdownOption<T extends string = string>",
+            "typeParameters": [
+                "T extends string = string"
+            ],
+            "properties": [
+                {
+                    "name": "label",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 13,
+                    "rawdescription": "\n"
+                },
+                {
+                    "name": "value",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "T",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 14,
+                    "rawdescription": "\n"
+                }
+            ],
+            "indexSignatures": [],
+            "kind": 172,
+            "methods": [],
+            "extends": [],
+            "relationships": {
+                "incoming": [],
+                "outgoing": []
+            }
+        },
+        {
             "name": "TypingPassage",
-            "id": "interface-TypingPassage-a08b51c774350c12ec2cead5f980a727e4c8c0a94df78ff1cd74a6b5e351c77a64e322f3c6e632373a71bc640ec6709ab5cc96823e571ca5d55e30cad8174070",
+            "id": "interface-TypingPassage-26c6960dd0b4f837f921e6ef1e3ab367946a10bcd6ae649507ca58929732320551e45591d1aeaa29d6bb4cb65c64d05342cb605624229ec5faad9918e7bd1b23",
             "file": "src/app/features/typing-test/services/typing-random-text.service.ts",
             "deprecated": false,
             "deprecationMessage": "",
             "type": "interface",
-            "sourceCode": "import { Injectable } from '@angular/core';\nimport type { DifficultyLevel } from '../components/selector-difficulty/selector-difficulty';\n\ninterface TypingPassage {\n  id: string;\n  text: string;\n}\n\ntype TypingData = Record<DifficultyLevel, TypingPassage[]>;\n\n@Injectable({ providedIn: 'root' })\nexport class TypingTextService {\n  private readonly dataPath = '/data/data.json';\n  private cache: TypingData | null = null;\n\n  async loadText(difficulty: DifficultyLevel): Promise<string> {\n    const data = await this.getData();\n    const texts = data[difficulty];\n\n    if (!texts?.length) {\n      throw new Error(`Nenhum texto encontrado para: ${difficulty}`);\n    }\n\n    const index = Math.floor(Math.random() * texts.length);\n    return texts[index].text;\n  }\n\n  private async getData(): Promise<TypingData> {\n    if (this.cache) return this.cache;\n\n    const response = await fetch(this.dataPath);\n    if (!response.ok) {\n      throw new Error(`Erro ao carregar: ${response.status}`);\n    }\n\n    this.cache = (await response.json()) as TypingData;\n    return this.cache;\n  }\n}",
+            "sourceCode": "import { Injectable } from '@angular/core';\nimport type { DifficultyLevel } from '../components/selector-difficulty/selector-difficulty';\n\ninterface TypingPassage {\n  id: string;\n  text: string;\n}\n\ntype TypingData = Record<DifficultyLevel, TypingPassage[]>;\n\n@Injectable({ providedIn: 'root' })\nexport class TypingTextService {\n  private readonly dataPath = '/data/data.json';\n  private cache: TypingData | null = null;\n\n  async loadText(difficulty: DifficultyLevel): Promise<string> {\n    const data = await this.getData();\n    const texts = data[difficulty];\n\n    if (!texts?.length) {\n      throw new Error(`Nenhum texto encontrado para: ${difficulty}`);\n    }\n\n    const index = Math.floor(Math.random() * texts.length);\n    return texts[index].text;\n  }\n\n  private async getData(): Promise<TypingData> {\n    if (this.cache) return this.cache;\n\n    const response = await fetch(this.dataPath);\n    if (!response.ok) {\n      throw new Error(`Erro ao carregar: ${response.status}`);\n    }\n\n    this.cache = (await response.json()) as TypingData;\n    return this.cache;\n  }\n}\n",
             "displayName": "TypingPassage",
             "properties": [
                 {
@@ -49,7 +96,7 @@
     "injectables": [
         {
             "name": "StorageService",
-            "id": "injectable-StorageService-7e39a33b609ae276d5125d2f7ea090f2a1b0195fcadeb54bf91faae863c1c9d12620eff375ee9d280ba43413997928cb1dcd30691ce15d4d62075093ca4a688f",
+            "id": "injectable-StorageService-ab300dbf18a655cac42e3f55742480a0830669b3bc5969caaf11a5e124af370a47e0366fcde1c1d712f9046dee78f2e8c982b665441b0bb6797d181a4931899d",
             "file": "src/app/shared/services/storage.service.ts",
             "coverageIgnore": false,
             "properties": [
@@ -224,7 +271,7 @@
             "deprecationMessage": "",
             "description": "",
             "rawdescription": "\n",
-            "sourceCode": "import { Injectable } from '@angular/core';\n\n@Injectable({ providedIn: 'root' })\nexport class StorageService {\n  private readonly isBrowser = typeof window !== 'undefined' && typeof localStorage !== 'undefined';\n\n  get<T>(key: string, fallback: T): T {\n    if (!this.isBrowser) return fallback;\n\n    try {\n      const raw = localStorage.getItem(key);\n      return raw !== null ? (JSON.parse(raw) as T) : fallback;\n    } catch {\n      return fallback;\n    }\n  }\n\n  set<T>(key: string, value: T): void {\n    if (!this.isBrowser) return;\n\n    try {\n      localStorage.setItem(key, JSON.stringify(value));\n    } catch {\n        console.error(`Failed to set item in localStorage for key: ${key}`);\n    }\n  }\n\n  remove(key: string): void {\n    if (!this.isBrowser) return;\n    localStorage.removeItem(key);\n  }\n}",
+            "sourceCode": "import { Injectable } from '@angular/core';\n\n@Injectable({ providedIn: 'root' })\nexport class StorageService {\n  private readonly isBrowser = typeof window !== 'undefined' && typeof localStorage !== 'undefined';\n\n  get<T>(key: string, fallback: T): T {\n    if (!this.isBrowser) return fallback;\n\n    try {\n      const raw = localStorage.getItem(key);\n      return raw !== null ? (JSON.parse(raw) as T) : fallback;\n    } catch {\n      return fallback;\n    }\n  }\n\n  set<T>(key: string, value: T): void {\n    if (!this.isBrowser) return;\n\n    try {\n      localStorage.setItem(key, JSON.stringify(value));\n    } catch {\n      console.error(`Failed to set item in localStorage for key: ${key}`);\n    }\n  }\n\n  remove(key: string): void {\n    if (!this.isBrowser) return;\n    localStorage.removeItem(key);\n  }\n}\n",
             "extends": [],
             "providedIn": "root",
             "type": "injectable",
@@ -235,7 +282,7 @@
         },
         {
             "name": "TypingEngineService",
-            "id": "injectable-TypingEngineService-af9e09013bf369067bb01d9d41892b2b20ab33a9a925c60418a0689ec64c933a217e1ccae6e0beddeda6f8a3191e2d5392ee89f0bcb57acd6ee66663ef2947a4",
+            "id": "injectable-TypingEngineService-e912602628f076d9328b49cf9f46b7fdfbf47dc5bec6cb06fc96c676a6e159661a945494226cafc4444a8de8bc84baa99ab5f1ca3fc5a0e0d4c01fcfeccd1985",
             "file": "src/app/features/typing-test/services/typing-engine.service.ts",
             "coverageIgnore": false,
             "properties": [
@@ -249,7 +296,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 46,
+                    "line": 45,
                     "rawdescription": "\n",
                     "modifierKind": [
                         148
@@ -265,7 +312,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 32,
+                    "line": 33,
                     "rawdescription": "\n",
                     "modifierKind": [
                         148
@@ -274,14 +321,14 @@
                 {
                     "name": "correctCharsCount",
                     "coverageIgnore": false,
-                    "defaultValue": "computed(() =>\n    countCorrectChars(this.typed(), this.characters()),\n  )",
+                    "defaultValue": "computed(() => countCorrectChars(this.typed(), this.characters()))",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "unknown",
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 42,
+                    "line": 43,
                     "rawdescription": "\n",
                     "modifierKind": [
                         148
@@ -297,7 +344,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 22,
+                    "line": 23,
                     "rawdescription": "\n",
                     "modifierKind": [
                         123,
@@ -314,7 +361,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 29,
+                    "line": 30,
                     "rawdescription": "\n",
                     "modifierKind": [
                         148
@@ -330,7 +377,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 33,
+                    "line": 34,
                     "rawdescription": "\n",
                     "modifierKind": [
                         148
@@ -346,7 +393,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 30,
+                    "line": 31,
                     "rawdescription": "\n",
                     "modifierKind": [
                         148
@@ -355,14 +402,14 @@
                 {
                     "name": "formattedTime",
                     "coverageIgnore": false,
-                    "defaultValue": "computed(() => {\n    if(this.mode() === 'timed'){\n      const seconds = Math.max(0, TIMED_MODE_SECONDS - this.elapsedSeconds());\n      return formatTime(seconds);\n    }\n\n    return formatTime(this.elapsedSeconds());\n  })",
+                    "defaultValue": "computed(() => {\n    if (this.mode() === 'timed') {\n      const seconds = Math.max(0, TIMED_MODE_SECONDS - this.elapsedSeconds());\n      return formatTime(seconds);\n    }\n\n    return formatTime(this.elapsedSeconds());\n  })",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "unknown",
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 54,
+                    "line": 51,
                     "rawdescription": "\n",
                     "modifierKind": [
                         148
@@ -378,7 +425,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 36,
+                    "line": 37,
                     "rawdescription": "\n",
                     "modifierKind": [
                         148
@@ -394,7 +441,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 26,
+                    "line": 27,
                     "rawdescription": "\n",
                     "modifierKind": [
                         148
@@ -410,7 +457,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 27,
+                    "line": 28,
                     "rawdescription": "\n",
                     "modifierKind": [
                         148
@@ -426,7 +473,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 63,
+                    "line": 60,
                     "rawdescription": "\n",
                     "modifierKind": [
                         123,
@@ -443,7 +490,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 19,
+                    "line": 20,
                     "rawdescription": "\n",
                     "modifierKind": [
                         148
@@ -459,7 +506,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 24,
+                    "line": 25,
                     "rawdescription": "\n",
                     "modifierKind": [
                         123,
@@ -476,7 +523,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 21,
+                    "line": 22,
                     "rawdescription": "\n",
                     "modifierKind": [
                         123,
@@ -493,7 +540,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 20,
+                    "line": 21,
                     "rawdescription": "\n",
                     "modifierKind": [
                         123,
@@ -510,7 +557,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 34,
+                    "line": 35,
                     "rawdescription": "\n",
                     "modifierKind": [
                         148
@@ -519,14 +566,14 @@
                 {
                     "name": "wpm",
                     "coverageIgnore": false,
-                    "defaultValue": "computed(() =>\n    calculateWpm(this.correctCharsCount(), this.elapsedSeconds()),\n  )",
+                    "defaultValue": "computed(() => calculateWpm(this.correctCharsCount(), this.elapsedSeconds()))",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "unknown",
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 50,
+                    "line": 49,
                     "rawdescription": "\n",
                     "modifierKind": [
                         148
@@ -541,7 +588,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 123,
+                    "line": 120,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -566,7 +613,7 @@
                     "optional": false,
                     "returnType": "boolean",
                     "typeParameters": [],
-                    "line": 110,
+                    "line": 107,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -601,7 +648,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 65,
+                    "line": 62,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -627,7 +674,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 139,
+                    "line": 136,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -649,7 +696,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 88,
+                    "line": 85,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -684,7 +731,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 114,
+                    "line": 111,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -710,7 +757,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 132,
+                    "line": 129,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -735,7 +782,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 70,
+                    "line": 67,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -761,7 +808,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 74,
+                    "line": 71,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -772,7 +819,7 @@
             "deprecationMessage": "",
             "description": "",
             "rawdescription": "\n",
-            "sourceCode": "import { computed, inject, Injectable, OnDestroy, signal } from '@angular/core';\nimport type { TypingMode } from '../components/selector-mode/selector-mode';\nimport {\n  calculateAccuracy,\n  calculateWpm,\n  countCorrectChars,\n  formatTime,\n} from '../utils/typing-metrics.utils';\nimport { TypingTimerService } from './typing-timer.service';\nimport { StorageService } from '../../../shared/services/storage.service';\n\nexport type TypingStatus = 'idle' | 'countdown' | 'running' | 'finished';\n\nconst TIMED_MODE_SECONDS = 60;\nconst START_DELAY_SECONDS = 3;\n\n@Injectable({ providedIn: 'root' })\nexport class TypingEngineService implements OnDestroy {\n  readonly text = signal('');\n  private readonly typed = signal('');\n  private readonly totalKeystrokes = signal(0);\n  private readonly correctKeystrokes = signal(0);\n\n  private readonly timer = inject(TypingTimerService);\n\n  readonly mode = signal<TypingMode>('timed');\n  readonly status = signal<TypingStatus>('idle');\n\n  readonly countdown = this.timer.countdown;\n  readonly elapsedSeconds = this.timer.elapsedSeconds;\n\n  readonly characters = computed(() => this.text().split(''));\n  readonly currentIndex = computed(() => this.typed().length);\n  readonly typedText = this.typed.asReadonly();\n\n  readonly isFinished = computed(\n    () =>\n      this.status() === 'finished' ||\n      (this.text().length > 0 && this.currentIndex() >= this.text().length),\n  );\n\n  readonly correctCharsCount = computed(() =>\n    countCorrectChars(this.typed(), this.characters()),\n  );\n\n  readonly accuracy = computed(() =>\n    calculateAccuracy(this.correctKeystrokes(), this.totalKeystrokes()),\n  );\n\n  readonly wpm = computed(() =>\n    calculateWpm(this.correctCharsCount(), this.elapsedSeconds()),\n  );\n\n  readonly formattedTime = computed(() => {\n    if(this.mode() === 'timed'){\n      const seconds = Math.max(0, TIMED_MODE_SECONDS - this.elapsedSeconds());\n      return formatTime(seconds);\n    }\n\n    return formatTime(this.elapsedSeconds());\n  });\n\n  private readonly storage = inject(StorageService);\n\n  loadText(text: string): void {\n    this.text.set(text);\n    this.resetTypingState();\n  }\n\n  setMode(mode: TypingMode): void {\n    this.mode.set(mode);\n  }\n\n  startWithDelay(): void {\n    this.resetTypingState();\n    this.status.set('countdown');\n\n    this.timer.startCountdown(START_DELAY_SECONDS, () => {\n      this.status.set('running');\n      this.timer.startElapsed((elapsed) => {\n        if (this.mode() === 'timed' && elapsed >= TIMED_MODE_SECONDS) {\n          this.finish();\n        }\n      });\n    });\n  }\n\n  registerKey(key: string): void {\n    if (this.status() !== 'running' || this.isFinished()) return;\n\n    if (key === 'Backspace') {\n      this.typed.update((prev) => prev.slice(0, -1));\n      return;\n    }\n\n    if (key.length === 1) {\n      const expected = this.characters()[this.currentIndex()];\n      this.totalKeystrokes.update((n) => n + 1);\n      if (key === expected) {\n        this.correctKeystrokes.update((n) => n + 1);\n      }\n      this.typed.update((prev) => prev + key);\n\n      if (this.currentIndex() >= this.text().length && this.text().length > 0) {\n        this.finish();\n      }\n    }\n  }\n\n  isCharCorrect(index: number): boolean {\n    return this.typed()[index] === this.characters()[index];\n  }\n\n  reset(newText?: string): void {\n    this.timer.reset();\n    if (newText !== undefined) {\n      this.text.set(newText);\n    }\n    this.status.set('idle');\n    this.resetTypingState();\n  }\n\n  private finish(): void {\n    if(this.wpm() > this.storage.get<number>('personal-best', 0)){\n      this.storage.set('personal-best', this.wpm());\n    }\n\n    this.timer.stop();\n    this.status.set('finished');\n  }\n\n  private resetTypingState(): void {\n    this.typed.set('');\n    this.totalKeystrokes.set(0);\n    this.correctKeystrokes.set(0);\n    this.timer.elapsedSeconds.set(0);\n  }\n\n  ngOnDestroy(): void {\n    this.timer.stop();\n  }\n}\n",
+            "sourceCode": "import type { OnDestroy } from '@angular/core';\nimport { computed, inject, Injectable, signal } from '@angular/core';\nimport type { TypingMode } from '../components/selector-mode/selector-mode';\nimport {\n  calculateAccuracy,\n  calculateWpm,\n  countCorrectChars,\n  formatTime,\n} from '../utils/typing-metrics.utils';\nimport { TypingTimerService } from './typing-timer.service';\nimport { StorageService } from '../../../shared/services/storage.service';\n\nexport type TypingStatus = 'idle' | 'countdown' | 'running' | 'finished';\n\nconst TIMED_MODE_SECONDS = 60;\nconst START_DELAY_SECONDS = 3;\n\n@Injectable({ providedIn: 'root' })\nexport class TypingEngineService implements OnDestroy {\n  readonly text = signal('');\n  private readonly typed = signal('');\n  private readonly totalKeystrokes = signal(0);\n  private readonly correctKeystrokes = signal(0);\n\n  private readonly timer = inject(TypingTimerService);\n\n  readonly mode = signal<TypingMode>('timed');\n  readonly status = signal<TypingStatus>('idle');\n\n  readonly countdown = this.timer.countdown;\n  readonly elapsedSeconds = this.timer.elapsedSeconds;\n\n  readonly characters = computed(() => this.text().split(''));\n  readonly currentIndex = computed(() => this.typed().length);\n  readonly typedText = this.typed.asReadonly();\n\n  readonly isFinished = computed(\n    () =>\n      this.status() === 'finished' ||\n      (this.text().length > 0 && this.currentIndex() >= this.text().length),\n  );\n\n  readonly correctCharsCount = computed(() => countCorrectChars(this.typed(), this.characters()));\n\n  readonly accuracy = computed(() =>\n    calculateAccuracy(this.correctKeystrokes(), this.totalKeystrokes()),\n  );\n\n  readonly wpm = computed(() => calculateWpm(this.correctCharsCount(), this.elapsedSeconds()));\n\n  readonly formattedTime = computed(() => {\n    if (this.mode() === 'timed') {\n      const seconds = Math.max(0, TIMED_MODE_SECONDS - this.elapsedSeconds());\n      return formatTime(seconds);\n    }\n\n    return formatTime(this.elapsedSeconds());\n  });\n\n  private readonly storage = inject(StorageService);\n\n  loadText(text: string): void {\n    this.text.set(text);\n    this.resetTypingState();\n  }\n\n  setMode(mode: TypingMode): void {\n    this.mode.set(mode);\n  }\n\n  startWithDelay(): void {\n    this.resetTypingState();\n    this.status.set('countdown');\n\n    this.timer.startCountdown(START_DELAY_SECONDS, () => {\n      this.status.set('running');\n      this.timer.startElapsed((elapsed) => {\n        if (this.mode() === 'timed' && elapsed >= TIMED_MODE_SECONDS) {\n          this.finish();\n        }\n      });\n    });\n  }\n\n  registerKey(key: string): void {\n    if (this.status() !== 'running' || this.isFinished()) return;\n\n    if (key === 'Backspace') {\n      this.typed.update((prev) => prev.slice(0, -1));\n      return;\n    }\n\n    if (key.length === 1) {\n      const expected = this.characters()[this.currentIndex()];\n      this.totalKeystrokes.update((n) => n + 1);\n      if (key === expected) {\n        this.correctKeystrokes.update((n) => n + 1);\n      }\n      this.typed.update((prev) => prev + key);\n\n      if (this.currentIndex() >= this.text().length && this.text().length > 0) {\n        this.finish();\n      }\n    }\n  }\n\n  isCharCorrect(index: number): boolean {\n    return this.typed()[index] === this.characters()[index];\n  }\n\n  reset(newText?: string): void {\n    this.timer.reset();\n    if (newText !== undefined) {\n      this.text.set(newText);\n    }\n    this.status.set('idle');\n    this.resetTypingState();\n  }\n\n  private finish(): void {\n    if (this.wpm() > this.storage.get<number>('personal-best', 0)) {\n      this.storage.set('personal-best', this.wpm());\n    }\n\n    this.timer.stop();\n    this.status.set('finished');\n  }\n\n  private resetTypingState(): void {\n    this.typed.set('');\n    this.totalKeystrokes.set(0);\n    this.correctKeystrokes.set(0);\n    this.timer.elapsedSeconds.set(0);\n  }\n\n  ngOnDestroy(): void {\n    this.timer.stop();\n  }\n}\n",
             "extends": [],
             "providedIn": "root",
             "type": "injectable",
@@ -783,7 +830,7 @@
         },
         {
             "name": "TypingTextService",
-            "id": "injectable-TypingTextService-a08b51c774350c12ec2cead5f980a727e4c8c0a94df78ff1cd74a6b5e351c77a64e322f3c6e632373a71bc640ec6709ab5cc96823e571ca5d55e30cad8174070",
+            "id": "injectable-TypingTextService-26c6960dd0b4f837f921e6ef1e3ab367946a10bcd6ae649507ca58929732320551e45591d1aeaa29d6bb4cb65c64d05342cb605624229ec5faad9918e7bd1b23",
             "file": "src/app/features/typing-test/services/typing-random-text.service.ts",
             "coverageIgnore": false,
             "properties": [
@@ -882,7 +929,7 @@
             "deprecationMessage": "",
             "description": "",
             "rawdescription": "\n",
-            "sourceCode": "import { Injectable } from '@angular/core';\nimport type { DifficultyLevel } from '../components/selector-difficulty/selector-difficulty';\n\ninterface TypingPassage {\n  id: string;\n  text: string;\n}\n\ntype TypingData = Record<DifficultyLevel, TypingPassage[]>;\n\n@Injectable({ providedIn: 'root' })\nexport class TypingTextService {\n  private readonly dataPath = '/data/data.json';\n  private cache: TypingData | null = null;\n\n  async loadText(difficulty: DifficultyLevel): Promise<string> {\n    const data = await this.getData();\n    const texts = data[difficulty];\n\n    if (!texts?.length) {\n      throw new Error(`Nenhum texto encontrado para: ${difficulty}`);\n    }\n\n    const index = Math.floor(Math.random() * texts.length);\n    return texts[index].text;\n  }\n\n  private async getData(): Promise<TypingData> {\n    if (this.cache) return this.cache;\n\n    const response = await fetch(this.dataPath);\n    if (!response.ok) {\n      throw new Error(`Erro ao carregar: ${response.status}`);\n    }\n\n    this.cache = (await response.json()) as TypingData;\n    return this.cache;\n  }\n}",
+            "sourceCode": "import { Injectable } from '@angular/core';\nimport type { DifficultyLevel } from '../components/selector-difficulty/selector-difficulty';\n\ninterface TypingPassage {\n  id: string;\n  text: string;\n}\n\ntype TypingData = Record<DifficultyLevel, TypingPassage[]>;\n\n@Injectable({ providedIn: 'root' })\nexport class TypingTextService {\n  private readonly dataPath = '/data/data.json';\n  private cache: TypingData | null = null;\n\n  async loadText(difficulty: DifficultyLevel): Promise<string> {\n    const data = await this.getData();\n    const texts = data[difficulty];\n\n    if (!texts?.length) {\n      throw new Error(`Nenhum texto encontrado para: ${difficulty}`);\n    }\n\n    const index = Math.floor(Math.random() * texts.length);\n    return texts[index].text;\n  }\n\n  private async getData(): Promise<TypingData> {\n    if (this.cache) return this.cache;\n\n    const response = await fetch(this.dataPath);\n    if (!response.ok) {\n      throw new Error(`Erro ao carregar: ${response.status}`);\n    }\n\n    this.cache = (await response.json()) as TypingData;\n    return this.cache;\n  }\n}\n",
             "extends": [],
             "providedIn": "root",
             "type": "injectable",
@@ -898,28 +945,12 @@
         },
         {
             "name": "TypingTimerService",
-            "id": "injectable-TypingTimerService-aa4727130f07f84c40817df48ebac4327f6fc41b4822454a221b8c99402798573c88b30222606275b1c7dbdcbd802e1297fcc9c683e1d447b4a69811cf920e7b",
+            "id": "injectable-TypingTimerService-f98b763a1f72a7f0e50a4827e218c2654c6ea0fd60edd8f5ba03ca1ec863a92e13ffb484058dcc0d92d3eed1b726c1c571a92a41ccaa4bbb41b506b1fcbfe322",
             "file": "src/app/features/typing-test/services/typing-timer.service.ts",
             "coverageIgnore": false,
             "properties": [
                 {
                     "name": "countdown",
-                    "coverageIgnore": false,
-                    "defaultValue": "signal(0)",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "unknown",
-                    "indexKey": "",
-                    "optional": false,
-                    "description": "",
-                    "line": 5,
-                    "rawdescription": "\n",
-                    "modifierKind": [
-                        148
-                    ]
-                },
-                {
-                    "name": "elapsedSeconds",
                     "coverageIgnore": false,
                     "defaultValue": "signal(0)",
                     "deprecated": false,
@@ -935,6 +966,22 @@
                     ]
                 },
                 {
+                    "name": "elapsedSeconds",
+                    "coverageIgnore": false,
+                    "defaultValue": "signal(0)",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 7,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        148
+                    ]
+                },
+                {
                     "name": "timerId",
                     "coverageIgnore": false,
                     "defaultValue": "null",
@@ -944,7 +991,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 8,
+                    "line": 9,
                     "rawdescription": "\n",
                     "modifierKind": [
                         123
@@ -959,7 +1006,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 50,
+                    "line": 51,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -972,7 +1019,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 37,
+                    "line": 38,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -1003,7 +1050,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 10,
+                    "line": 11,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -1060,7 +1107,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 28,
+                    "line": 29,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -1096,7 +1143,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 43,
+                    "line": 44,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -1107,7 +1154,7 @@
             "deprecationMessage": "",
             "description": "",
             "rawdescription": "\n",
-            "sourceCode": "import { Injectable, OnDestroy, signal } from '@angular/core';\n\n@Injectable({ providedIn: 'root' })\nexport class TypingTimerService implements OnDestroy {\n  readonly countdown = signal(0);\n  readonly elapsedSeconds = signal(0);\n\n  private timerId: ReturnType<typeof setInterval> | null = null;\n\n  startCountdown(seconds: number, onComplete: () => void): void {\n    this.stop();\n    this.elapsedSeconds.set(0);\n    this.countdown.set(seconds);\n\n    this.timerId = setInterval(() => {\n      const next = this.countdown() - 1;\n      if (next > 0) {\n        this.countdown.set(next);\n        return;\n      }\n\n      this.countdown.set(0);\n      this.stop();\n      onComplete();\n    }, 1000);\n  }\n\n  startElapsed(onTick?: (elapsedSeconds: number) => void): void {\n    this.stop();\n    this.timerId = setInterval(() => {\n      const nextSeconds = this.elapsedSeconds() + 1;\n      this.elapsedSeconds.set(nextSeconds);\n      onTick?.(nextSeconds);\n    }, 1000);\n  }\n\n  reset(): void {\n    this.stop();\n    this.countdown.set(0);\n    this.elapsedSeconds.set(0);\n  }\n\n  stop(): void {\n    if (this.timerId !== null) {\n      clearInterval(this.timerId);\n      this.timerId = null;\n    }\n  }\n\n  ngOnDestroy(): void {\n    this.stop();\n  }\n}\n",
+            "sourceCode": "import type { OnDestroy } from '@angular/core';\nimport { Injectable, signal } from '@angular/core';\n\n@Injectable({ providedIn: 'root' })\nexport class TypingTimerService implements OnDestroy {\n  readonly countdown = signal(0);\n  readonly elapsedSeconds = signal(0);\n\n  private timerId: ReturnType<typeof setInterval> | null = null;\n\n  startCountdown(seconds: number, onComplete: () => void): void {\n    this.stop();\n    this.elapsedSeconds.set(0);\n    this.countdown.set(seconds);\n\n    this.timerId = setInterval(() => {\n      const next = this.countdown() - 1;\n      if (next > 0) {\n        this.countdown.set(next);\n        return;\n      }\n\n      this.countdown.set(0);\n      this.stop();\n      onComplete();\n    }, 1000);\n  }\n\n  startElapsed(onTick?: (elapsedSeconds: number) => void): void {\n    this.stop();\n    this.timerId = setInterval(() => {\n      const nextSeconds = this.elapsedSeconds() + 1;\n      this.elapsedSeconds.set(nextSeconds);\n      onTick?.(nextSeconds);\n    }, 1000);\n  }\n\n  reset(): void {\n    this.stop();\n    this.countdown.set(0);\n    this.elapsedSeconds.set(0);\n  }\n\n  stop(): void {\n    if (this.timerId !== null) {\n      clearInterval(this.timerId);\n      this.timerId = null;\n    }\n  }\n\n  ngOnDestroy(): void {\n    this.stop();\n  }\n}\n",
             "extends": [],
             "providedIn": "root",
             "type": "injectable",
@@ -1123,12 +1170,12 @@
     "directives": [
         {
             "name": "TypingListenerDirective",
-            "id": "directive-TypingListenerDirective-79d30201345142152c2a3da080340c660821e4a2e6f2243ec5b14564d3774ef2adc55ff11918763d908e05a62d784f8d894d1dc50277f31b495d3bc1b2d52b92",
+            "id": "directive-TypingListenerDirective-4f3283e1d877f8c9855d4b0f2cbb396e47ea77d142ccdd16c79f45118e14a7bb7b240f8d1d95c3730c5fa5ed9cc9863087a12f1bf4e899dea88a9708094e7bfd",
             "file": "src/app/features/typing-test/directives/typing-listener.directive.ts",
             "type": "directive",
             "description": "",
             "rawdescription": "\n",
-            "sourceCode": "import { Directive, output } from '@angular/core';\n\n@Directive({\n  selector: '[appTypingListenerDirective]',\n  host: {\n    '(window:keydown)': 'onKeyDown($event)',\n  },\n})\nexport class TypingListenerDirective {\n  readonly keyPressed = output<string>();\n\n  onKeyDown(event: KeyboardEvent): void {\n    if (event.ctrlKey || event.altKey || event.metaKey) return;\n\n    if (event.key === 'Backspace' || event.key.length === 1) {\n      event.preventDefault();\n      this.keyPressed.emit(event.key);\n    }\n  }\n}\n",
+            "sourceCode": "import { Directive, output } from '@angular/core';\n\n@Directive({\n  selector: '[appTypingListenerDirective]',\n  host: {\n    '(window:keydown)': 'onKeyDown($event)',\n  },\n})\nexport class TypingListenerDirective {\n  readonly keyPressed = output<string>();\n\n  onKeyDown(event: KeyboardEvent): void {\n    if (\n      event.ctrlKey ||\n      event.altKey ||\n      event.metaKey ||\n      event.target instanceof HTMLInputElement ||\n      event.target instanceof HTMLTextAreaElement\n    ) {\n      return;\n    }\n\n    if (event.key === 'Backspace' || event.key.length === 1) {\n      event.preventDefault();\n      this.keyPressed.emit(event.key);\n    }\n  }\n}\n",
             "selector": "[appTypingListenerDirective]",
             "providers": [],
             "hostDirectives": [],
@@ -1210,7 +1257,7 @@
     "components": [
         {
             "name": "App",
-            "id": "component-App-d354e4c6784b4716fd3c8fe389e196632e0b0e25ee7e6e39e3527d46bcd7cd80a616318aff59760f632d8b9a6a87e9ba09112489a366074f0efbf340a7a4e5a0",
+            "id": "component-App-99bd7c9f5179c4eda69aaa032fab70cd63889fdf716a0119451e59bf34e45c77c7ca082ffc82aafaa1b9334914b3d238666305c6d5a300631cc8668128338acd",
             "file": "src/app/app.ts",
             "changeDetection": "ChangeDetectionStrategy.OnPush",
             "encapsulation": [],
@@ -1242,7 +1289,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 12,
+                    "line": 13,
                     "rawdescription": "\n",
                     "modifierKind": [
                         124,
@@ -1260,12 +1307,15 @@
             "imports": [
                 {
                     "name": "RouterOutlet"
+                },
+                {
+                    "name": "BrowserWarningBanner"
                 }
             ],
             "description": "",
             "rawdescription": "\n",
             "type": "component",
-            "sourceCode": "import { ChangeDetectionStrategy, Component, signal } from '@angular/core';\nimport { RouterOutlet } from '@angular/router';\n\n@Component({\n  selector: 'app-root',\n  imports: [RouterOutlet],\n  templateUrl: './app.html',\n  styleUrl: './app.css',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class App {\n  protected readonly title = signal('typing-speed-test');\n}\n",
+            "sourceCode": "import { ChangeDetectionStrategy, Component, signal } from '@angular/core';\nimport { RouterOutlet } from '@angular/router';\nimport { BrowserWarningBanner } from './shared/components/browser-warning-banner/browser-warning-banner';\n\n@Component({\n  selector: 'app-root',\n  imports: [RouterOutlet, BrowserWarningBanner],\n  templateUrl: './app.html',\n  styleUrl: './app.css',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class App {\n  protected readonly title = signal('typing-speed-test');\n}\n",
             "styleUrl": "./app.css",
             "assetsDirs": [],
             "styleUrlsData": [
@@ -1282,14 +1332,18 @@
                     {
                         "name": "RouterOutlet",
                         "type": "module"
+                    },
+                    {
+                        "name": "BrowserWarningBanner",
+                        "type": "component"
                     }
                 ]
             },
-            "templateData": "<router-outlet />"
+            "templateData": "<app-browser-warning-banner />\n<main>\n  <router-outlet />\n</main>\n"
         },
         {
             "name": "Badge",
-            "id": "component-Badge-18664ed368e6cfe3f35e8d0268cf5526846c459378596bfb345682a45a8007c6cd1d785dbba826b0bb4fda79ec1a0cb06f3c42079d451e7c808f8449b27edeca",
+            "id": "component-Badge-9e87bff0f0e5a620a98073f651e2977a93b047cf33242cc3388ebf8c912b8ecaba58bff3b88f90d70a9a171fec2c3d4d92d4056bc74d3442daadc712477ad33b",
             "file": "src/app/shared/components/badge/badge.ts",
             "changeDetection": "ChangeDetectionStrategy.OnPush",
             "encapsulation": [],
@@ -1322,12 +1376,12 @@
             "description": "",
             "rawdescription": "\n",
             "type": "component",
-            "sourceCode": "import { ChangeDetectionStrategy, Component } from '@angular/core';\n\n@Component({\n  selector: 'app-badge',\n  imports: [],\n  templateUrl: './badge.html',\n  styleUrl: './badge.css',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class Badge {\n\n}",
+            "sourceCode": "import { ChangeDetectionStrategy, Component } from '@angular/core';\n\n@Component({\n  selector: 'app-badge',\n  imports: [],\n  templateUrl: './badge.html',\n  styleUrl: './badge.css',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class Badge {}\n",
             "styleUrl": "./badge.css",
             "assetsDirs": [],
             "styleUrlsData": [
                 {
-                    "data": ".badge {\n    display: flex;\n    justify-content: start;\n    align-items: center;\n    gap: 0.5rem;\n}",
+                    "data": ".badge {\n  display: flex;\n  justify-content: start;\n  align-items: center;\n  gap: 0.5rem;\n}\n",
                     "styleUrl": "./badge.css"
                 }
             ],
@@ -1342,7 +1396,146 @@
                 ],
                 "outgoing": []
             },
-            "templateData": "<div class=\"badge\">\n    <div class=\"icon-container\">\n        <ng-content select=\"[badge-icon]\" />\n    </div>\n\n    <div class=\"content\">\n        <ng-content />\n    </div>\n</div>"
+            "templateData": "<div class=\"badge\">\n  <div class=\"icon-container\">\n    <ng-content select=\"[badge-icon]\" />\n  </div>\n\n  <div class=\"content\">\n    <ng-content />\n  </div>\n</div>\n"
+        },
+        {
+            "name": "BrowserWarningBanner",
+            "id": "component-BrowserWarningBanner-85ea515f6f90d85197b91711fd98f72d42af48dfbfbf3bed9d3837af8c876382a50622f6955ef7bb9db6495e740ca9bf05cec21adc5c3e78ec6654c4d986d203",
+            "file": "src/app/shared/components/browser-warning-banner/browser-warning-banner.ts",
+            "changeDetection": "ChangeDetectionStrategy.OnPush",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "app-browser-warning-banner",
+            "styleUrls": [
+                "./browser-warning-banner.css"
+            ],
+            "styles": [],
+            "templateUrl": [
+                "./browser-warning-banner.html"
+            ],
+            "templateVariables": [],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [],
+            "outputsClass": [],
+            "propertiesClass": [
+                {
+                    "name": "dismissed",
+                    "coverageIgnore": false,
+                    "defaultValue": "signal(this.storage.get<boolean>(DISMISSED_STORAGE_KEY, false))",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 18,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        123,
+                        148
+                    ]
+                },
+                {
+                    "name": "isBrowserSupported",
+                    "coverageIgnore": false,
+                    "defaultValue": "isSupportedBrowser(\n    typeof navigator !== 'undefined' ? navigator.userAgent : '',\n  )",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 15,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        123,
+                        148
+                    ]
+                },
+                {
+                    "name": "storage",
+                    "coverageIgnore": false,
+                    "defaultValue": "inject(StorageService)",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 14,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        123,
+                        148
+                    ]
+                },
+                {
+                    "name": "visible",
+                    "coverageIgnore": false,
+                    "defaultValue": "computed(() => !this.isBrowserSupported && !this.dismissed())",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 20,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        148
+                    ]
+                }
+            ],
+            "methodsClass": [
+                {
+                    "name": "dismiss",
+                    "coverageIgnore": false,
+                    "args": [],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 22,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": ""
+                }
+            ],
+            "coverageIgnore": false,
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';\nimport { StorageService } from '../../services/storage.service';\nimport { isSupportedBrowser } from '../../utils/browser-support.util';\n\nconst DISMISSED_STORAGE_KEY = 'browser-warning-dismissed';\n\n@Component({\n  selector: 'app-browser-warning-banner',\n  templateUrl: './browser-warning-banner.html',\n  styleUrl: './browser-warning-banner.css',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class BrowserWarningBanner {\n  private readonly storage = inject(StorageService);\n  private readonly isBrowserSupported = isSupportedBrowser(\n    typeof navigator !== 'undefined' ? navigator.userAgent : '',\n  );\n  private readonly dismissed = signal(this.storage.get<boolean>(DISMISSED_STORAGE_KEY, false));\n\n  readonly visible = computed(() => !this.isBrowserSupported && !this.dismissed());\n\n  dismiss(): void {\n    this.dismissed.set(true);\n    this.storage.set(DISMISSED_STORAGE_KEY, true);\n  }\n}\n",
+            "styleUrl": "./browser-warning-banner.css",
+            "assetsDirs": [],
+            "styleUrlsData": [
+                {
+                    "data": ".browser-warning {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 1.2rem;\n  padding: 1.2rem 1.6rem;\n  margin-bottom: 1.6rem;\n  border: 0.1rem solid hsl(45, 90%, 55%);\n  border-radius: 0.8rem;\n  background-color: hsl(45, 30%, 14%);\n  color: hsl(45, 90%, 88%);\n  font-size: 1.4rem;\n  line-height: 1.5;\n}\n\n.browser-warning__message {\n  margin: 0;\n}\n\n.browser-warning__close {\n  flex-shrink: 0;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 2.8rem;\n  height: 2.8rem;\n  border: 0.1rem solid currentColor;\n  border-radius: 0.4rem;\n  background: transparent;\n  color: inherit;\n  font-size: 1.8rem;\n  line-height: 1;\n  cursor: pointer;\n}\n\n.browser-warning__close:hover,\n.browser-warning__close:focus-visible {\n  background-color: hsl(45, 40%, 24%);\n}\n",
+                    "styleUrl": "./browser-warning-banner.css"
+                }
+            ],
+            "stylesData": "",
+            "extends": [],
+            "relationships": {
+                "incoming": [
+                    {
+                        "name": "App",
+                        "type": "component"
+                    }
+                ],
+                "outgoing": []
+            },
+            "templateData": "@if (visible()) {\n  <aside class=\"browser-warning\" role=\"alert\" aria-live=\"polite\">\n    <p class=\"browser-warning__message\">\n      Unsupported browser detected. For the best visual experience, please open this app in\n      <strong>Chrome</strong>, <strong>Firefox</strong>, <strong>Safari</strong>, or\n      <strong>Edge</strong>.\n    </p>\n    <button\n      type=\"button\"\n      class=\"browser-warning__close\"\n      aria-label=\"Dismiss browser warning\"\n      (click)=\"dismiss()\"\n    >\n      ×\n    </button>\n  </aside>\n}\n"
         },
         {
             "name": "ButtonAction",
@@ -1384,7 +1577,7 @@
             "assetsDirs": [],
             "styleUrlsData": [
                 {
-                    "data": ".typing-action {\n    cursor: pointer;\n    font-weight: 700;\n    font-size: 2rem;\n    padding: 1rem 2rem;\n    border-radius: 0.5rem;\n    color: var(--btn-color, white);\n    border: solid 0.01rem hsl(240, 3%, 46%);\n    background: var(--btn-bg, hsl(214, 100%, 55%));\n    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;\n}\n\n.typing-action:hover,\n.typing-action:focus-visible {\n    background: var(--btn-bg-hover, hsl(210, 100%, 74%));\n}\n\n.typing-action:focus-visible {\n    color: white;\n    outline-offset: 1px;\n    outline: 2px solid hsl(210, 100%, 65%);\n}\n\n@media (prefers-reduced-motion: reduce) {\n    .typing-action {\n        transition: none;\n    }\n}",
+                    "data": ".typing-action {\n  cursor: pointer;\n  font-weight: 700;\n  font-size: 2rem;\n  padding: 1rem 2rem;\n  border-radius: 0.5rem;\n  color: var(--btn-color, white);\n  border: solid 0.01rem hsl(240, 3%, 46%);\n  background: var(--btn-bg, hsl(214, 100%, 55%));\n  transition:\n    background-color 0.2s ease,\n    border-color 0.2s ease,\n    color 0.2s ease;\n}\n\n.typing-action:hover,\n.typing-action:focus-visible {\n  background: var(--btn-bg-hover, hsl(210, 100%, 74%));\n}\n\n.typing-action:focus-visible {\n  color: white;\n  outline-offset: 1px;\n  outline: 2px solid hsl(210, 100%, 65%);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .typing-action {\n    transition: none;\n  }\n}\n",
                     "styleUrl": "./button-action.css"
                 }
             ],
@@ -1399,15 +1592,19 @@
                     {
                         "name": "TypingTest",
                         "type": "component"
+                    },
+                    {
+                        "name": "TypingTestResult",
+                        "type": "component"
                     }
                 ],
                 "outgoing": []
             },
-            "templateData": "<button type=\"button\" class=\"typing-action\">\n    <ng-content />\n</button>"
+            "templateData": "<button type=\"button\" class=\"typing-action\">\n  <ng-content />\n</button>\n"
         },
         {
             "name": "ButtonSelector",
-            "id": "component-ButtonSelector-ed0f035a2ebdbf9779af544c4ba6d68a2e5b45bc9158d2b77bf78a76d9846dcb76a2e61f4a33e52bd746c2d5f862e1df1b09d5144e03a1dc2dd106186018d752",
+            "id": "component-ButtonSelector-f556666ca6a6eb3a8a4373f8b97616cbb0b24db45bb3c67e5507050015287870d5e223de54a64b3f87230cfe1aa6baa76569a7a061b6fb79e417bd127e270aa3",
             "file": "src/app/shared/components/button-selector/button-selector.ts",
             "changeDetection": "ChangeDetectionStrategy.OnPush",
             "encapsulation": [],
@@ -1458,12 +1655,12 @@
             "description": "",
             "rawdescription": "\n",
             "type": "component",
-            "sourceCode": "import { ChangeDetectionStrategy, Component, input } from '@angular/core';\n\n@Component({\n  selector: 'app-button-selector',\n  imports: [],\n  templateUrl: './button-selector.html',\n  styleUrl: './button-selector.css',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class ButtonSelector {\n  readonly isActive = input<boolean>(false);\n} ",
+            "sourceCode": "import { ChangeDetectionStrategy, Component, input } from '@angular/core';\n\n@Component({\n  selector: 'app-button-selector',\n  imports: [],\n  templateUrl: './button-selector.html',\n  styleUrl: './button-selector.css',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class ButtonSelector {\n  readonly isActive = input<boolean>(false);\n}\n",
             "styleUrl": "./button-selector.css",
             "assetsDirs": [],
             "styleUrlsData": [
                 {
-                    "data": ".selector-button {\n    font-size: 2rem;\n    background: transparent;\n    border: solid 0.01rem hsl(240, 3%, 46%);\n    color: white;\n    border-radius: 0.4rem;\n    padding: 0.2rem 0.5rem 0.2rem 0.5rem;\n    cursor: pointer;\n    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;\n}\n\n.selector-button:hover,\n.selector-button:focus,\n.selector-button.active {\n  background: transparent;\n  color: hsl(210, 100%, 65%);\n  border-color: hsl(210, 100%, 65%);\n}\n\n.selector-button:focus-visible {\n    background: transparent;\n    color: white;\n    border: solid 0.01rem hsl(240, 3%, 46%);\n    outline: 2px solid hsl(210, 100%, 65%);\n    outline-offset: 2px;\n}\n\n@media (prefers-reduced-motion: reduce) {\n    .selector-button {\n        transition: none;\n    }\n}\n",
+                    "data": ".selector-button {\n  font-size: 2rem;\n  background: transparent;\n  border: solid 0.01rem hsl(240, 3%, 46%);\n  color: white;\n  border-radius: 0.4rem;\n  padding: 0.2rem 0.5rem 0.2rem 0.5rem;\n  cursor: pointer;\n  transition:\n    background-color 0.2s ease,\n    border-color 0.2s ease,\n    color 0.2s ease;\n}\n\n.selector-button:hover,\n.selector-button:focus,\n.selector-button.active {\n  background: transparent;\n  color: hsl(210, 100%, 65%);\n  border-color: hsl(210, 100%, 65%);\n}\n\n.selector-button:focus-visible {\n  background: transparent;\n  color: white;\n  border: solid 0.01rem hsl(240, 3%, 46%);\n  outline: 2px solid hsl(210, 100%, 65%);\n  outline-offset: 2px;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .selector-button {\n    transition: none;\n  }\n}\n",
                     "styleUrl": "./button-selector.css"
                 }
             ],
@@ -1482,7 +1679,271 @@
                 ],
                 "outgoing": []
             },
-            "templateData": "<button\n  type=\"button\"\n  class=\"selector-button\"\n  [class.active]=\"isActive()\"\n  [attr.aria-pressed]=\"isActive()\"\n>\n  <ng-content />\n</button>"
+            "templateData": "<button\n  type=\"button\"\n  class=\"selector-button\"\n  [class.active]=\"isActive()\"\n  [attr.aria-pressed]=\"isActive()\"\n>\n  <ng-content />\n</button>\n"
+        },
+        {
+            "name": "Dropdown",
+            "id": "component-Dropdown-4f00c8aa6555c2aca29ed1cf1e9d25f2f51934ed9f95acfad53f994aa7a99a95043f56b54eb350e40e3ba44a61a1e1ef1bc73bc9fac6a4a4ca8e4e6d56656337",
+            "file": "src/app/shared/components/dropdown/dropdown.ts",
+            "changeDetection": "ChangeDetectionStrategy.OnPush",
+            "encapsulation": [],
+            "entryComponents": [],
+            "host": {},
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "app-dropdown",
+            "styleUrls": [
+                "./dropdown.css"
+            ],
+            "styles": [],
+            "templateUrl": [
+                "./dropdown.html"
+            ],
+            "templateVariables": [],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [
+                {
+                    "name": "options",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "readonly DropdownOption[]",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 30,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        148
+                    ],
+                    "required": true
+                },
+                {
+                    "name": "selected",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 31,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        148
+                    ],
+                    "required": true
+                }
+            ],
+            "outputsClass": [
+                {
+                    "name": "selectedChange",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 32,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        148
+                    ],
+                    "required": false
+                }
+            ],
+            "propertiesClass": [
+                {
+                    "name": "elementRef",
+                    "coverageIgnore": false,
+                    "defaultValue": "inject(ElementRef<HTMLElement>)",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 28,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        123,
+                        148
+                    ]
+                },
+                {
+                    "name": "isOpen",
+                    "coverageIgnore": false,
+                    "defaultValue": "signal(false)",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 34,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        124,
+                        148
+                    ]
+                },
+                {
+                    "name": "selectedLabel",
+                    "coverageIgnore": false,
+                    "defaultValue": "computed(\n    () => this.options().find((opt) => opt.value === this.selected())?.label ?? this.selected(),\n  )",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 35,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        124,
+                        148
+                    ]
+                }
+            ],
+            "methodsClass": [
+                {
+                    "name": "close",
+                    "coverageIgnore": false,
+                    "args": [],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 48,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": ""
+                },
+                {
+                    "name": "onDocumentClick",
+                    "coverageIgnore": false,
+                    "args": [
+                        {
+                            "name": "event",
+                            "type": "MouseEvent",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": ""
+                        }
+                    ],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 52,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "modifierKind": [
+                        124
+                    ],
+                    "jsdoctags": [
+                        {
+                            "name": "event",
+                            "type": "MouseEvent",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": "",
+                            "tagName": {
+                                "text": "param"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "select",
+                    "coverageIgnore": false,
+                    "args": [
+                        {
+                            "name": "value",
+                            "type": "string",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": ""
+                        }
+                    ],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 43,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "jsdoctags": [
+                        {
+                            "name": "value",
+                            "type": "string",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": "",
+                            "tagName": {
+                                "text": "param"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "toggle",
+                    "coverageIgnore": false,
+                    "args": [],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 39,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": ""
+                }
+            ],
+            "coverageIgnore": false,
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import {\n  ChangeDetectionStrategy,\n  Component,\n  computed,\n  ElementRef,\n  inject,\n  input,\n  output,\n  signal,\n} from '@angular/core';\n\nexport interface DropdownOption<T extends string = string> {\n  label: string;\n  value: T;\n}\n\n@Component({\n  selector: 'app-dropdown',\n  templateUrl: './dropdown.html',\n  styleUrl: './dropdown.css',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  host: {\n    '(document:click)': 'onDocumentClick($event)',\n    '(document:keydown.escape)': 'close()',\n  },\n})\nexport class Dropdown {\n  private readonly elementRef = inject(ElementRef<HTMLElement>);\n\n  readonly options = input.required<readonly DropdownOption[]>();\n  readonly selected = input.required<string>();\n  readonly selectedChange = output<string>();\n\n  protected readonly isOpen = signal(false);\n  protected readonly selectedLabel = computed(\n    () => this.options().find((opt) => opt.value === this.selected())?.label ?? this.selected(),\n  );\n\n  toggle(): void {\n    this.isOpen.update((open) => !open);\n  }\n\n  select(value: string): void {\n    this.selectedChange.emit(value);\n    this.isOpen.set(false);\n  }\n\n  close(): void {\n    this.isOpen.set(false);\n  }\n\n  protected onDocumentClick(event: MouseEvent): void {\n    if (!this.elementRef.nativeElement.contains(event.target as Node)) {\n      this.close();\n    }\n  }\n}\n",
+            "styleUrl": "./dropdown.css",
+            "assetsDirs": [],
+            "styleUrlsData": [
+                {
+                    "data": ":host {\n  display: block;\n  width: 100%;\n}\n\n.dropdown {\n  position: relative;\n  display: block;\n  width: 100%;\n}\n\n.dropdown__trigger {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 0.8rem;\n  width: 100%;\n  padding: 0.6rem 1.2rem;\n  border: 0.1rem solid hsl(240, 3%, 46%);\n  border-radius: 0.8rem;\n  background-color: transparent;\n  color: white;\n  font-size: 1.6rem;\n  white-space: nowrap;\n  cursor: pointer;\n}\n\n.dropdown__arrow {\n  width: 1.2rem;\n  height: auto;\n}\n\n.dropdown__menu {\n  position: absolute;\n  top: calc(100% + 0.6rem);\n  left: 0;\n  z-index: 10;\n  min-width: 100%;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n  border-radius: 0.8rem;\n  background-color: hsl(0, 0%, 15%);\n  box-shadow: 0 0.8rem 2.4rem rgba(0, 0, 0, 0.45);\n  overflow: hidden;\n}\n\n.dropdown__item:not(:last-child) {\n  border-bottom: 0.1rem solid hsl(240, 3%, 26%);\n}\n\n.dropdown__option {\n  display: flex;\n  align-items: center;\n  gap: 1rem;\n  width: 100%;\n  padding: 1rem 1.4rem;\n  border: 0;\n  background: transparent;\n  color: white;\n  font-size: 1.5rem;\n  text-align: left;\n  cursor: pointer;\n}\n\n.dropdown__option:hover,\n.dropdown__option:focus-visible {\n  background-color: hsl(0, 0%, 20%);\n}\n\n.dropdown__radio {\n  width: 1.6rem;\n  height: 1.6rem;\n  border-radius: 50%;\n  border: 0.15rem solid hsl(240, 3%, 65%);\n  box-sizing: border-box;\n  flex-shrink: 0;\n}\n\n.dropdown__option--selected .dropdown__radio {\n  border: 0.5rem solid hsl(214, 100%, 55%);\n  background-color: hsl(0, 0%, 10%);\n}\n",
+                    "styleUrl": "./dropdown.css"
+                }
+            ],
+            "stylesData": "",
+            "extends": [],
+            "relationships": {
+                "incoming": [
+                    {
+                        "name": "SelectorDifficulty",
+                        "type": "component"
+                    },
+                    {
+                        "name": "SelectorMode",
+                        "type": "component"
+                    }
+                ],
+                "outgoing": []
+            },
+            "templateData": "<div class=\"dropdown\">\n  <button\n    type=\"button\"\n    class=\"dropdown__trigger\"\n    aria-haspopup=\"listbox\"\n    [attr.aria-expanded]=\"isOpen()\"\n    (click)=\"toggle()\"\n  >\n    <span>{{ selectedLabel() }}</span>\n    <img class=\"dropdown__arrow\" src=\"assets/images/icon-down-arrow.svg\" alt=\"\" />\n  </button>\n\n  @if (isOpen()) {\n    <ul class=\"dropdown__menu\" role=\"listbox\">\n      @for (option of options(); track option.value) {\n        <li class=\"dropdown__item\" role=\"option\" [attr.aria-selected]=\"option.value === selected()\">\n          <button\n            type=\"button\"\n            class=\"dropdown__option\"\n            [class.dropdown__option--selected]=\"option.value === selected()\"\n            (click)=\"select(option.value)\"\n          >\n            <span class=\"dropdown__radio\" aria-hidden=\"true\"></span>\n            <span>{{ option.label }}</span>\n          </button>\n        </li>\n      }\n    </ul>\n  }\n</div>\n"
         },
         {
             "name": "Metric",
@@ -1539,7 +2000,7 @@
                 ],
                 "outgoing": []
             },
-            "templateData": "<div class=\"metrics\">\n    <ng-content select=\"[metrics-title]\" />\n    <ng-content select=\"[metric-value]\" />\n</div>"
+            "templateData": "<div class=\"metrics\">\n  <ng-content select=\"[metrics-title]\" />\n  <ng-content select=\"[metric-value]\" />\n</div>\n"
         },
         {
             "name": "PersonalBestBadge",
@@ -1637,7 +2098,7 @@
             "assetsDirs": [],
             "styleUrlsData": [
                 {
-                    "data": ".icon {\n    width: 100%;\n}\n\n.label {\n    color: hsl(240, 3%, 46%);\n    font-size: 2rem;\n}\n\n.value {\n    color: white;\n    font-size: 2rem;\n}",
+                    "data": ".icon {\n  width: 100%;\n}\n\n.label {\n  color: hsl(240, 4%, 58%);\n  font-size: 2rem;\n}\n\n.value {\n  color: white;\n  font-size: 2rem;\n}\n\n@media (max-width: 768px) {\n  .label__prefix {\n    display: none;\n  }\n}\n",
                     "styleUrl": "./personal-best-badge.css"
                 }
             ],
@@ -1657,7 +2118,7 @@
                     }
                 ]
             },
-            "templateData": "<app-badge class=\"app-badge\">\n    <img class=\"icon\" src=\"assets/images/icon-personal-best.svg\" alt=\"\" badge-icon />\n    <span class=\"label\">Personal best: </span>\n    <span class=\"value\">{{ displayScore() }} WPM</span>\n</app-badge>"
+            "templateData": "<app-badge class=\"app-badge\">\n  <img class=\"icon\" src=\"assets/images/icon-personal-best.svg\" alt=\"\" badge-icon />\n  <span class=\"label\"><span class=\"label__prefix\">Personal </span>best: </span>\n  <span class=\"value\">{{ displayScore() }} WPM</span>\n</app-badge>\n"
         },
         {
             "name": "Selector",
@@ -1699,7 +2160,7 @@
             "assetsDirs": [],
             "styleUrlsData": [
                 {
-                    "data": ".selector {\n    display: flex;\n    align-items: center;\n    gap: 0.5rem;\n}\n\n.selector-buttons {\n    display: flex;\n    align-items: center;\n    gap: 0.4rem;\n}",
+                    "data": ".selector {\n  display: flex;\n  align-items: center;\n  gap: 0.5rem;\n}\n\n.selector-buttons {\n  display: flex;\n  align-items: center;\n  gap: 0.4rem;\n}\n\n.selector-dropdown {\n  display: none;\n}\n\n@media (max-width: 768px) {\n  .selector {\n    width: 100%;\n  }\n\n  .selector-buttons,\n  .selector-title {\n    display: none;\n  }\n\n  .selector-dropdown {\n    display: block;\n    width: 100%;\n  }\n}\n",
                     "styleUrl": "./selector.css"
                 }
             ],
@@ -1718,11 +2179,11 @@
                 ],
                 "outgoing": []
             },
-            "templateData": "<div class=\"selector\">\n    <div class=\"selector-title\">\n        <ng-content select=\"[selector-title]\" />\n    </div>\n\n    <div class=\"selector-buttons\">\n        <ng-content select=\"[selector-buttons]\" />\n    </div>\n</div>"
+            "templateData": "<div class=\"selector\">\n  <div class=\"selector-title\">\n    <ng-content select=\"[selector-title]\" />\n  </div>\n\n  <div class=\"selector-buttons\">\n    <ng-content select=\"[selector-buttons]\" />\n  </div>\n\n  <div class=\"selector-dropdown\">\n    <ng-content select=\"[selector-dropdown]\" />\n  </div>\n</div>\n"
         },
         {
             "name": "SelectorDifficulty",
-            "id": "component-SelectorDifficulty-1a433d3844f5ca5fa8f728429ce7b9833f26fa84efb53eae48fcecf3106997a4fc270e344b14127b17850c0fc92e4883690532f1c8facf4bda92cf3a4798ce54",
+            "id": "component-SelectorDifficulty-f63bee2f8e813230839c0d81c4e5ba475f33596aee194e4d6646b009a73abf53cf2b0db6583a17c34fac029442574e0ccb30cb167e7b26cb39b5e6b535d68433",
             "file": "src/app/features/typing-test/components/selector-difficulty/selector-difficulty.ts",
             "changeDetection": "ChangeDetectionStrategy.OnPush",
             "encapsulation": [],
@@ -1752,7 +2213,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 15,
+                    "line": 16,
                     "rawdescription": "\n",
                     "modifierKind": [
                         148
@@ -1761,6 +2222,23 @@
                 }
             ],
             "propertiesClass": [
+                {
+                    "name": "options",
+                    "coverageIgnore": false,
+                    "defaultValue": "[\n    { label: 'Easy', value: 'easy' },\n    { label: 'Medium', value: 'medium' },\n    { label: 'Hard', value: 'hard' },\n  ]",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "{}",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 19,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        124,
+                        148
+                    ]
+                },
                 {
                     "name": "selectedLevel",
                     "coverageIgnore": false,
@@ -1771,7 +2249,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 17,
+                    "line": 18,
                     "rawdescription": "\n",
                     "modifierKind": [
                         124,
@@ -1786,7 +2264,7 @@
                     "args": [
                         {
                             "name": "level",
-                            "type": "DifficultyLevel",
+                            "type": "string",
                             "optional": false,
                             "dotDotDotToken": false,
                             "deprecated": false,
@@ -1796,7 +2274,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 19,
+                    "line": 25,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -1804,7 +2282,7 @@
                     "jsdoctags": [
                         {
                             "name": "level",
-                            "type": "DifficultyLevel",
+                            "type": "string",
                             "optional": false,
                             "dotDotDotToken": false,
                             "deprecated": false,
@@ -1828,17 +2306,20 @@
                 },
                 {
                     "name": "ButtonSelector"
+                },
+                {
+                    "name": "Dropdown"
                 }
             ],
             "description": "",
             "rawdescription": "\n",
             "type": "component",
-            "sourceCode": "import { ChangeDetectionStrategy, Component, output, signal } from '@angular/core';\nimport { ButtonSelector } from '../../../../shared/components/button-selector/button-selector';\nimport { Selector } from '../../../../shared/components/selector/selector';\n\nexport type DifficultyLevel = 'easy' | 'medium' | 'hard';\n\n@Component({\n  selector: 'app-selector-difficulty',\n  imports: [Selector, ButtonSelector],\n  templateUrl: './selector-difficulty.html',\n  styleUrl: './selector-difficulty.css',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class SelectorDifficulty {\n  readonly difficultySelected = output<DifficultyLevel>();\n  \n  protected readonly selectedLevel = signal<DifficultyLevel>('easy');\n\n  selectDifficulty(level: DifficultyLevel): void {\n    this.selectedLevel.set(level);\n    this.difficultySelected.emit(level);\n  }\n}",
+            "sourceCode": "import { ChangeDetectionStrategy, Component, output, signal } from '@angular/core';\nimport { ButtonSelector } from '../../../../shared/components/button-selector/button-selector';\nimport { Dropdown, type DropdownOption } from '../../../../shared/components/dropdown/dropdown';\nimport { Selector } from '../../../../shared/components/selector/selector';\n\nexport type DifficultyLevel = 'easy' | 'medium' | 'hard';\n\n@Component({\n  selector: 'app-selector-difficulty',\n  imports: [Selector, ButtonSelector, Dropdown],\n  templateUrl: './selector-difficulty.html',\n  styleUrl: './selector-difficulty.css',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class SelectorDifficulty {\n  readonly difficultySelected = output<DifficultyLevel>();\n\n  protected readonly selectedLevel = signal<DifficultyLevel>('easy');\n  protected readonly options: readonly DropdownOption<DifficultyLevel>[] = [\n    { label: 'Easy', value: 'easy' },\n    { label: 'Medium', value: 'medium' },\n    { label: 'Hard', value: 'hard' },\n  ];\n\n  selectDifficulty(level: string): void {\n    this.selectedLevel.set(level as DifficultyLevel);\n    this.difficultySelected.emit(level as DifficultyLevel);\n  }\n}\n",
             "styleUrl": "./selector-difficulty.css",
             "assetsDirs": [],
             "styleUrlsData": [
                 {
-                    "data": ".selector-difficult-title {\n    font-size: 2rem;\n    color: hsl(240, 3%, 46%);\n}",
+                    "data": ".selector-difficult-title {\n  font-size: 2rem;\n  color: hsl(240, 4%, 58%);\n}\n\n@media (max-width: 768px) {\n  .selector-difficult-title {\n    font-size: 1.8rem;\n  }\n}\n",
                     "styleUrl": "./selector-difficulty.css"
                 }
             ],
@@ -1859,14 +2340,18 @@
                     {
                         "name": "ButtonSelector",
                         "type": "component"
+                    },
+                    {
+                        "name": "Dropdown",
+                        "type": "component"
                     }
                 ]
             },
-            "templateData": "<app-selector>\n    <span class=\"selector-difficult-title\" selector-title> Difficulty: </span>\n\n    <ng-container class=\"selector-difficulty-buttons\" selector-buttons>\n        <app-button-selector [isActive]=\"selectedLevel() === 'easy'\"\n            (click)=\"selectDifficulty('easy')\">Easy</app-button-selector>\n\n        <app-button-selector [isActive]=\"selectedLevel() === 'medium'\"\n            (click)=\"selectDifficulty('medium')\">Medium</app-button-selector>\n\n        <app-button-selector [isActive]=\"selectedLevel() === 'hard'\"\n            (click)=\"selectDifficulty('hard')\">Hard</app-button-selector>\n    </ng-container>\n</app-selector>"
+            "templateData": "<app-selector>\n  <span class=\"selector-difficult-title\" selector-title> Difficulty: </span>\n\n  <ng-container class=\"selector-difficulty-buttons\" selector-buttons>\n    @for (option of options; track option.value) {\n      <app-button-selector\n        [isActive]=\"selectedLevel() === option.value\"\n        (click)=\"selectDifficulty(option.value)\"\n      >\n        {{ option.label }}\n      </app-button-selector>\n    }\n  </ng-container>\n\n  <ng-container class=\"selector-dropdown\" selector-dropdown>\n    <app-dropdown\n      [options]=\"options\"\n      [selected]=\"selectedLevel()\"\n      (selectedChange)=\"selectDifficulty($event)\"\n    />\n  </ng-container>\n</app-selector>\n"
         },
         {
             "name": "SelectorMode",
-            "id": "component-SelectorMode-452d0f10fd570e3b52fa81ee1daada14753c54f3e98ce948b504a2af323ae1fa702bad5262003fbabc61b9bdb0fe13ee1c514920f80ea658f820389d2bbeb87e",
+            "id": "component-SelectorMode-8db825b43fc83032f24ff88fe23b189f87c58241d43f82125fdb80ed118467381bed9eed1c22d919f58e70dd2617b512edb8aceed93b7449cafe7dbb651d2426",
             "file": "src/app/features/typing-test/components/selector-mode/selector-mode.ts",
             "changeDetection": "ChangeDetectionStrategy.OnPush",
             "encapsulation": [],
@@ -1896,7 +2381,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 15,
+                    "line": 16,
                     "rawdescription": "\n",
                     "modifierKind": [
                         148
@@ -1905,6 +2390,23 @@
                 }
             ],
             "propertiesClass": [
+                {
+                    "name": "options",
+                    "coverageIgnore": false,
+                    "defaultValue": "[\n    { label: 'Timed (60s)', value: 'timed' },\n    { label: 'Passage', value: 'passage' },\n  ]",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "{}",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 18,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        124,
+                        148
+                    ]
+                },
                 {
                     "name": "selectedMode",
                     "coverageIgnore": false,
@@ -1915,7 +2417,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 16,
+                    "line": 17,
                     "rawdescription": "\n",
                     "modifierKind": [
                         124,
@@ -1930,7 +2432,7 @@
                     "args": [
                         {
                             "name": "mode",
-                            "type": "TypingMode",
+                            "type": "string",
                             "optional": false,
                             "dotDotDotToken": false,
                             "deprecated": false,
@@ -1940,7 +2442,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 18,
+                    "line": 23,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -1948,7 +2450,7 @@
                     "jsdoctags": [
                         {
                             "name": "mode",
-                            "type": "TypingMode",
+                            "type": "string",
                             "optional": false,
                             "dotDotDotToken": false,
                             "deprecated": false,
@@ -1972,17 +2474,20 @@
                 },
                 {
                     "name": "ButtonSelector"
+                },
+                {
+                    "name": "Dropdown"
                 }
             ],
             "description": "",
             "rawdescription": "\n",
             "type": "component",
-            "sourceCode": "import { ChangeDetectionStrategy, Component, output, signal } from '@angular/core';\nimport { ButtonSelector } from '../../../../shared/components/button-selector/button-selector';\nimport { Selector } from '../../../../shared/components/selector/selector';\n\nexport type TypingMode = 'timed' | 'passage';\n\n@Component({\n  selector: 'app-selector-mode',\n  imports: [Selector, ButtonSelector],\n  templateUrl: './selector-mode.html',\n  styleUrl: './selector-mode.css',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class SelectorMode {\n  readonly modeSelected = output<TypingMode>();\n  protected readonly selectedMode = signal<TypingMode>('timed');\n\n  selectMode(mode: TypingMode): void {\n    this.selectedMode.set(mode);\n    this.modeSelected.emit(mode);\n  }\n}\n",
+            "sourceCode": "import { ChangeDetectionStrategy, Component, output, signal } from '@angular/core';\nimport { ButtonSelector } from '../../../../shared/components/button-selector/button-selector';\nimport { Dropdown, type DropdownOption } from '../../../../shared/components/dropdown/dropdown';\nimport { Selector } from '../../../../shared/components/selector/selector';\n\nexport type TypingMode = 'timed' | 'passage';\n\n@Component({\n  selector: 'app-selector-mode',\n  imports: [Selector, ButtonSelector, Dropdown],\n  templateUrl: './selector-mode.html',\n  styleUrl: './selector-mode.css',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class SelectorMode {\n  readonly modeSelected = output<TypingMode>();\n  protected readonly selectedMode = signal<TypingMode>('timed');\n  protected readonly options: readonly DropdownOption<TypingMode>[] = [\n    { label: 'Timed (60s)', value: 'timed' },\n    { label: 'Passage', value: 'passage' },\n  ];\n\n  selectMode(mode: string): void {\n    this.selectedMode.set(mode as TypingMode);\n    this.modeSelected.emit(mode as TypingMode);\n  }\n}\n",
             "styleUrl": "./selector-mode.css",
             "assetsDirs": [],
             "styleUrlsData": [
                 {
-                    "data": ".selector-mode-title {\n    font-size: 2rem;\n    color: hsl(240, 3%, 46%);\n}",
+                    "data": ".selector-mode-title {\n  font-size: 2rem;\n  color: hsl(240, 4%, 58%);\n}\n",
                     "styleUrl": "./selector-mode.css"
                 }
             ],
@@ -2003,14 +2508,18 @@
                     {
                         "name": "ButtonSelector",
                         "type": "component"
+                    },
+                    {
+                        "name": "Dropdown",
+                        "type": "component"
                     }
                 ]
             },
-            "templateData": "<app-selector>\n    <span class=\"selector-mode-title\" selector-title> Mode: </span>\n\n    <ng-container class=\"selector-mode-buttons\" selector-buttons>\n        <app-button-selector [isActive]=\"selectedMode() === 'timed'\" (click)=\"selectMode('timed')\">Timed (60s)</app-button-selector>\n        <app-button-selector [isActive]=\"selectedMode() === 'passage'\" (click)=\"selectMode('passage')\">Passage</app-button-selector>\n    </ng-container>\n</app-selector>"
+            "templateData": "<app-selector>\n  <span class=\"selector-mode-title\" selector-title> Mode: </span>\n\n  <ng-container class=\"selector-mode-buttons\" selector-buttons>\n    @for (option of options; track option.value) {\n      <app-button-selector\n        [isActive]=\"selectedMode() === option.value\"\n        (click)=\"selectMode(option.value)\"\n      >\n        {{ option.label }}\n      </app-button-selector>\n    }\n  </ng-container>\n\n  <ng-container class=\"selector-dropdown\" selector-dropdown>\n    <app-dropdown\n      [options]=\"options\"\n      [selected]=\"selectedMode()\"\n      (selectedChange)=\"selectMode($event)\"\n    />\n  </ng-container>\n</app-selector>\n"
         },
         {
             "name": "TypingAction",
-            "id": "component-TypingAction-7a4b5095d30049e0087018f9217711e2fa2099131c43b09e155af5fc63639ff9e18cff2860faf61cbf2eb1e3723216948ae46cbacfb1d2022ffa7f1fbd8b1a15",
+            "id": "component-TypingAction-28ccc98c3552ecbedc9313984b906ef40f3d147940c19061835ed334f9cd6c303735b1a69f508b9c3701e8db3f124b14f523f62aa9e0cda68ec104d868a5e44e",
             "file": "src/app/features/typing-test/components/typing-action/typing-action.ts",
             "changeDetection": "ChangeDetectionStrategy.OnPush",
             "encapsulation": [],
@@ -2040,7 +2549,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 15,
+                    "line": 24,
                     "rawdescription": "\n",
                     "modifierKind": [
                         148
@@ -2057,7 +2566,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 14,
+                    "line": 23,
                     "rawdescription": "\n",
                     "modifierKind": [
                         148
@@ -2068,6 +2577,23 @@
             "outputsClass": [],
             "propertiesClass": [
                 {
+                    "name": "charElements",
+                    "coverageIgnore": false,
+                    "defaultValue": "viewChildren<ElementRef<HTMLSpanElement>>('charEl')",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 28,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        123,
+                        148
+                    ]
+                },
+                {
                     "name": "engine",
                     "coverageIgnore": false,
                     "defaultValue": "inject(TypingEngineService)",
@@ -2077,14 +2603,61 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 13,
+                    "line": 22,
                     "rawdescription": "\n",
                     "modifierKind": [
+                        148
+                    ]
+                },
+                {
+                    "name": "gameContainer",
+                    "coverageIgnore": false,
+                    "defaultValue": "viewChild<ElementRef<HTMLElement>>('gameContainer')",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 27,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        123,
+                        148
+                    ]
+                },
+                {
+                    "name": "hiddenInput",
+                    "coverageIgnore": false,
+                    "defaultValue": "viewChild<ElementRef<HTMLInputElement>>('hiddenInput')",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 26,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        123,
                         148
                     ]
                 }
             ],
             "methodsClass": [
+                {
+                    "name": "focusInput",
+                    "coverageIgnore": false,
+                    "args": [],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 75,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": ""
+                },
                 {
                     "name": "ngOnInit",
                     "coverageIgnore": false,
@@ -2092,11 +2665,81 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 24,
+                    "line": 67,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
                     "description": ""
+                },
+                {
+                    "name": "onBackspace",
+                    "coverageIgnore": false,
+                    "args": [
+                        {
+                            "name": "event",
+                            "type": "Event",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": ""
+                        }
+                    ],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 90,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "jsdoctags": [
+                        {
+                            "name": "event",
+                            "type": "Event",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": "",
+                            "tagName": {
+                                "text": "param"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "onInput",
+                    "coverageIgnore": false,
+                    "args": [
+                        {
+                            "name": "event",
+                            "type": "Event",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": ""
+                        }
+                    ],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 79,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "jsdoctags": [
+                        {
+                            "name": "event",
+                            "type": "Event",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": "",
+                            "tagName": {
+                                "text": "param"
+                            }
+                        }
+                    ]
                 }
             ],
             "coverageIgnore": false,
@@ -2114,12 +2757,12 @@
             "description": "",
             "rawdescription": "\n",
             "type": "component",
-            "sourceCode": "import { ChangeDetectionStrategy, Component, effect, inject, input, OnInit } from '@angular/core';\nimport { TypingListenerDirective } from '../../directives/typing-listener.directive';\nimport { TypingEngineService } from '../../services/typing-engine.service';\n\n@Component({\n  selector: 'app-typing-action',\n  imports: [TypingListenerDirective],\n  templateUrl: './typing-action.html',\n  styleUrl: './typing-action.css',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class TypingAction implements OnInit {\n  readonly engine = inject(TypingEngineService);\n  readonly change_text = input<string>('');\n  readonly active_typing = input<boolean>(false);\n  \n  constructor() {\n    effect(() => {\n      const text = this.change_text();\n      if(text) this.engine.loadText(text);\n    })\n  }\n\n  ngOnInit(): void {\n    if (!this.change_text() && !this.engine.text()) {\n      this.engine.loadText(\"The archaeological expedition unearthed artifacts that complicated prevailing theories about Bronze Age trade networks. Obsidian from Anatolia, lapis lazuli from Afghanistan, and amber from the Baltic—all discovered in a single Mycenaean tomb—suggested commercial connections far more extensive than previously hypothesized. \\\"We've underestimated ancient peoples' navigational capabilities and their appetite for luxury goods,\\\" the lead researcher observed. \\\"Globalization isn't as modern as we assume.\\\"\");\n    }\n  }\n}\n",
+            "sourceCode": "import type { ElementRef, OnInit } from '@angular/core';\nimport {\n  ChangeDetectionStrategy,\n  Component,\n  effect,\n  inject,\n  input,\n  viewChild,\n  viewChildren,\n} from '@angular/core';\nimport { TypingListenerDirective } from '../../directives/typing-listener.directive';\nimport { TypingEngineService } from '../../services/typing-engine.service';\n\n@Component({\n  selector: 'app-typing-action',\n  imports: [TypingListenerDirective],\n  templateUrl: './typing-action.html',\n  styleUrl: './typing-action.css',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class TypingAction implements OnInit {\n  readonly engine = inject(TypingEngineService);\n  readonly change_text = input<string>('');\n  readonly active_typing = input<boolean>(false);\n\n  private readonly hiddenInput = viewChild<ElementRef<HTMLInputElement>>('hiddenInput');\n  private readonly gameContainer = viewChild<ElementRef<HTMLElement>>('gameContainer');\n  private readonly charElements = viewChildren<ElementRef<HTMLSpanElement>>('charEl');\n  constructor() {\n    effect(() => {\n      const text = this.change_text();\n      if (text) this.engine.loadText(text);\n    });\n\n    effect(() => {\n      const index = this.engine.currentIndex();\n      const container = this.gameContainer()?.nativeElement;\n      if (!container) return;\n\n      if (index === 0) {\n        container.scrollTop = 0;\n        return;\n      }\n\n      const activeChar = this.charElements()[index]?.nativeElement;\n      if (!activeChar) return;\n\n      const charTop = activeChar.offsetTop;\n      const charBottom = charTop + activeChar.offsetHeight;\n      const viewTop = container.scrollTop;\n      const viewBottom = viewTop + container.clientHeight;\n\n      if (charBottom > viewBottom) {\n        container.scrollTo({\n          top: Math.max(0, charTop - container.clientHeight / 3),\n          behavior: 'smooth',\n        });\n      } else if (charTop < viewTop) {\n        container.scrollTo({\n          top: charTop,\n          behavior: 'smooth',\n        });\n      }\n    });\n  }\n\n  ngOnInit(): void {\n    if (!this.change_text() && !this.engine.text()) {\n      this.engine.loadText(\n        'The archaeological expedition unearthed artifacts that complicated prevailing theories about Bronze Age trade networks. Obsidian from Anatolia, lapis lazuli from Afghanistan, and amber from the Baltic—all discovered in a single Mycenaean tomb—suggested commercial connections far more extensive than previously hypothesized. \"We\\'ve underestimated ancient peoples\\' navigational capabilities and their appetite for luxury goods,\" the lead researcher observed. \"Globalization isn\\'t as modern as we assume.\"',\n      );\n    }\n  }\n\n  focusInput(): void {\n    this.hiddenInput()?.nativeElement.focus({ preventScroll: true });\n  }\n\n  onInput(event: Event): void {\n    const inputEl = event.target as HTMLInputElement;\n    const value = inputEl.value;\n    if (!value) return;\n\n    for (const char of value) {\n      this.engine.registerKey(char);\n    }\n    inputEl.value = '';\n  }\n\n  onBackspace(event: Event): void {\n    event.preventDefault();\n    this.engine.registerKey('Backspace');\n  }\n}\n",
             "styleUrl": "./typing-action.css",
             "assetsDirs": [],
             "styleUrlsData": [
                 {
-                    "data": ".typing_action {\n    border: 0.1rem solid #444;\n    border-left: 0;\n    border-right: 0;\n    padding: 1rem 0;\n    height: 60rem;\n}\n\n.typing_action__text {\n    color: hsl(240, 1%, 59%);\n    font-size: 4.5rem;\n}\n\n.typing_action__text_type {\n    background-color: #444;\n    padding: 0rem 0.2rem;\n}\n\n.is_correct {\n    color: #4caf50;\n}\n\n.is_incorrect {\n    color: #f44336;\n    text-decoration: underline;\n}",
+                    "data": ".typing_action {\n  position: relative;\n  border: 0.1rem solid #444;\n  border-left: 0;\n  border-right: 0;\n  padding: 1rem 0;\n  height: 60rem;\n  overflow: hidden;\n}\n\n.typing_action__input {\n  position: fixed;\n  top: 50%;\n  left: 0;\n  opacity: 0;\n  pointer-events: none;\n  width: 1px;\n  height: 1px;\n  border: 0;\n  padding: 0;\n}\n\n.typing_action__game {\n  position: relative;\n  height: 100%;\n  overflow: hidden;\n}\n\n.typing_action__text {\n  margin: 0;\n  color: hsl(240, 1%, 59%);\n  font-size: 4.5rem;\n  line-height: 1.4;\n  overflow-wrap: break-word;\n}\n\n.typing_action__text_type {\n  background-color: #444;\n}\n\n.is_correct {\n  color: #4caf50;\n}\n\n.is_incorrect {\n  color: #f44336;\n  text-decoration: underline;\n}\n\n@media (max-width: 768px) {\n  .typing_action {\n    padding: 0;\n    height: 40.2rem;\n    margin-bottom: 2rem;\n  }\n\n  .typing_action__text {\n    color: hsl(240, 1%, 59%);\n    font-size: 3.3rem;\n  }\n}\n",
                     "styleUrl": "./typing-action.css"
                 }
             ],
@@ -2130,7 +2773,7 @@
                 "deprecated": false,
                 "deprecationMessage": "",
                 "args": [],
-                "line": 15,
+                "line": 28,
                 "rawdescription": "\n"
             },
             "extends": [],
@@ -2155,11 +2798,11 @@
                     }
                 ]
             },
-            "templateData": "<section class=\"typing_action\" appTypingListenerDirective (keyPressed)=\"engine.registerKey($event)\">\n    <div class=\"typing_action__game\">\n        @if (active_typing()) {\n            <p class=\"typing_action__text\">\n                @for (char of engine.characters(); track $index) {\n                <span [class.typing_action__text_type]=\"$index === engine.currentIndex()\"\n                    [class.is_correct]=\"$index < engine.currentIndex() && engine.isCharCorrect($index)\"\n                    [class.is_incorrect]=\"$index < engine.currentIndex() && !engine.isCharCorrect($index)\">{{ char }}</span>\n                }\n            </p>\n        } @else {\n            <p class=\"typing_action__text\">{{engine.text()}}</p>\n        }\n    </div>\n</section>"
+            "templateData": "<section\n  class=\"typing_action\"\n  tabindex=\"0\"\n  appTypingListenerDirective\n  (keyPressed)=\"engine.registerKey($event)\"\n  (click)=\"focusInput()\"\n  (keydown.enter)=\"focusInput()\"\n>\n  <input\n    #hiddenInput\n    type=\"text\"\n    class=\"typing_action__input\"\n    autocomplete=\"off\"\n    autocorrect=\"off\"\n    autocapitalize=\"off\"\n    spellcheck=\"false\"\n    aria-label=\"Typing input\"\n    (input)=\"onInput($event)\"\n    (keydown.backspace)=\"onBackspace($event)\"\n  />\n  <div #gameContainer class=\"typing_action__game\">\n    @if (active_typing()) {\n      <p class=\"typing_action__text\">\n        @for (char of engine.characters(); track $index) {\n          <span\n            #charEl\n            [class.typing_action__text_type]=\"$index === engine.currentIndex()\"\n            [class.is_correct]=\"$index < engine.currentIndex() && engine.isCharCorrect($index)\"\n            [class.is_incorrect]=\"$index < engine.currentIndex() && !engine.isCharCorrect($index)\"\n            >{{ char }}</span\n          >\n        }\n      </p>\n    } @else {\n      <p class=\"typing_action__text\">{{ engine.text() }}</p>\n    }\n  </div>\n</section>\n"
         },
         {
             "name": "TypingHeader",
-            "id": "component-TypingHeader-da57cdac5deda1da917dede5d117ee74ca5bbf3db0e62138e7b60ac45348c1d8fe63b6331e2d7d82034458f8d05bf8062d667ac8306105188efc1fe09002050f",
+            "id": "component-TypingHeader-6fb1620cb581824dc6f984cb644012bd2b2832a9658a5381308e353a8424ee543aa46c63dcb2092312c66201aa5ef32beb5d26b441ce281e1ca04e6d505dd0cd",
             "file": "src/app/features/typing-test/components/typing-header/typing-header.ts",
             "changeDetection": "ChangeDetectionStrategy.OnPush",
             "encapsulation": [],
@@ -2189,7 +2832,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 16,
+                    "line": 19,
                     "rawdescription": "\n",
                     "modifierKind": [
                         148
@@ -2205,7 +2848,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 18,
+                    "line": 21,
                     "rawdescription": "\n",
                     "modifierKind": [
                         148
@@ -2222,7 +2865,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 17,
+                    "line": 20,
                     "rawdescription": "\n",
                     "modifierKind": [
                         148
@@ -2239,7 +2882,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 15,
+                    "line": 18,
                     "rawdescription": "\n",
                     "modifierKind": [
                         148
@@ -2257,7 +2900,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 19,
+                    "line": 22,
                     "rawdescription": "\n",
                     "modifierKind": [
                         148
@@ -2273,7 +2916,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 20,
+                    "line": 23,
                     "rawdescription": "\n",
                     "modifierKind": [
                         148
@@ -2299,7 +2942,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 22,
+                    "line": 25,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -2334,7 +2977,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 26,
+                    "line": 29,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -2377,12 +3020,12 @@
             "description": "",
             "rawdescription": "\n",
             "type": "component",
-            "sourceCode": "import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';\nimport { PersonalBestBadge } from '../personal-best-badge/personal-best-badge';\nimport { type DifficultyLevel, SelectorDifficulty } from '../selector-difficulty/selector-difficulty';\nimport { SelectorMode, type TypingMode } from '../selector-mode/selector-mode';\nimport { TypingMetrics } from '../typing-metrics/typing-metrics';\n\n@Component({\n  selector: 'app-typing-header',\n  imports: [PersonalBestBadge, SelectorDifficulty, SelectorMode, TypingMetrics],\n  templateUrl: './typing-header.html',\n  styleUrl: './typing-header.css',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class TypingHeader {\n  readonly wpm = input<number>(0);\n  readonly accuracy = input<number>(100);\n  readonly time = input<string | number>('00:00');\n  readonly personalBestScore = input.required<number>();\n  readonly difficultyChange = output<DifficultyLevel>();\n  readonly modeChange = output<TypingMode>();\n\n  onDifficultyChange(level: DifficultyLevel): void {\n    this.difficultyChange.emit(level);\n  }\n\n  onModeChange(mode: TypingMode): void {\n    this.modeChange.emit(mode);\n  }\n}\n",
+            "sourceCode": "import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';\nimport { PersonalBestBadge } from '../personal-best-badge/personal-best-badge';\nimport {\n  type DifficultyLevel,\n  SelectorDifficulty,\n} from '../selector-difficulty/selector-difficulty';\nimport { SelectorMode, type TypingMode } from '../selector-mode/selector-mode';\nimport { TypingMetrics } from '../typing-metrics/typing-metrics';\n\n@Component({\n  selector: 'app-typing-header',\n  imports: [PersonalBestBadge, SelectorDifficulty, SelectorMode, TypingMetrics],\n  templateUrl: './typing-header.html',\n  styleUrl: './typing-header.css',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class TypingHeader {\n  readonly wpm = input<number>(0);\n  readonly accuracy = input<number>(100);\n  readonly time = input<string | number>('00:00');\n  readonly personalBestScore = input.required<number>();\n  readonly difficultyChange = output<DifficultyLevel>();\n  readonly modeChange = output<TypingMode>();\n\n  onDifficultyChange(level: DifficultyLevel): void {\n    this.difficultyChange.emit(level);\n  }\n\n  onModeChange(mode: TypingMode): void {\n    this.modeChange.emit(mode);\n  }\n}\n",
             "styleUrl": "./typing-header.css",
             "assetsDirs": [],
             "styleUrlsData": [
                 {
-                    "data": ".typing-header {\n    margin-bottom: 2rem;\n}\n\n.typing-header__principal {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    flex-wrap: wrap;\n    margin-bottom: 5rem;\n}\n\n.typing-header__selectors,\n.typing-header__data {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    flex-wrap: wrap;\n    gap: 5rem;\n}",
+                    "data": ".typing-header {\n  margin-bottom: 2rem;\n}\n\n.typing-header__principal {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  margin-bottom: 5rem;\n}\n\n.typing-header__selectors,\n.typing-header__data {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 5rem;\n}\n\n@media (max-width: 768px) {\n  .typing-header__principal {\n    margin-bottom: 1.5rem;\n  }\n\n  .typing-header__data {\n    gap: 3rem;\n  }\n\n  .typing-header__selectors {\n    gap: 1rem;\n    width: 100%;\n    justify-content: space-between;\n  }\n\n  .typing-header__selectors > * {\n    flex: 1;\n    min-width: 0;\n  }\n}\n",
                     "styleUrl": "./typing-header.css"
                 }
             ],
@@ -2414,7 +3057,7 @@
                     }
                 ]
             },
-            "templateData": "<section class=\"typing-header\">\n    <section class=\"typing-header__principal\">\n        <img src=\"assets/images/logo-large.svg\" alt=\"Typing Speed Test\" />\n        <app-personal-best-badge [score]=\"personalBestScore()\" />\n    </section>\n    <section class=\"typing-header__data\">\n\n        <div class=\"typing-header__metrics\">\n            <app-typing-metrics [wpm]=\"wpm()\" [accuracy]=\"accuracy()\" [time]=\"time()\" />\n        </div>\n\n        <div class=\"typing-header__selectors\">\n            <app-selector-difficulty (difficultySelected)=\"onDifficultyChange($event)\" />\n            <app-selector-mode (modeSelected)=\"onModeChange($event)\" />\n        </div>\n    </section>\n</section>"
+            "templateData": "<section class=\"typing-header\">\n  <section class=\"typing-header__principal\">\n    <picture>\n      <source\n        media=\"(min-width: 768px)\"\n        srcset=\"assets/images/logo-large.svg\"\n        width=\"267\"\n        height=\"40\"\n      />\n      <img src=\"assets/images/logo-small.svg\" alt=\"Typing Speed Test\" width=\"32\" height=\"32\" />\n    </picture>\n    <app-personal-best-badge [score]=\"personalBestScore()\" />\n  </section>\n  <section class=\"typing-header__data\">\n    <div class=\"typing-header__metrics\">\n      <app-typing-metrics [wpm]=\"wpm()\" [accuracy]=\"accuracy()\" [time]=\"time()\" />\n    </div>\n\n    <div class=\"typing-header__selectors\">\n      <app-selector-difficulty (difficultySelected)=\"onDifficultyChange($event)\" />\n      <app-selector-mode (modeSelected)=\"onModeChange($event)\" />\n    </div>\n  </section>\n</section>\n\n\n"
         },
         {
             "name": "TypingMetrics",
@@ -2512,7 +3155,7 @@
             "assetsDirs": [],
             "styleUrlsData": [
                 {
-                    "data": ".typing-metrics {\n    display: flex;\n    align-items: center;\n    gap: 2rem;\n    font-size: 2rem;\n}\n\n.typing-metrics>*:not(:last-child) {\n    border-right: 1px solid #444;\n    padding-right: 1.5rem;\n}\n\n.typing-metrics-title {\n    color: hsl(240, 3%, 46%);\n}\n\n.typing-metrics-value {\n    font-weight: bold;\n    color: white;\n}\n\n.typing-metrics-line {\n    color: hsl(240, 3%, 46%);\n    height: 1rem;\n}",
+                    "data": ".typing-metrics {\n  display: flex;\n  align-items: center;\n  gap: 2rem;\n  font-size: 2rem;\n}\n\n.typing-metrics > *:not(:last-child) {\n  border-right: 1px solid #444;\n  padding-right: 1.5rem;\n}\n\n.typing-metrics-title {\n  color: hsl(240, 4%, 58%);\n}\n\n.typing-metrics-value {\n  font-weight: bold;\n  color: white;\n}\n\n.typing-metrics-line {\n  color: hsl(240, 4%, 58%);\n  height: 1rem;\n}\n\n@media (max-width: 768px) {\n  .typing-metrics {\n    gap: 2rem;\n    text-align: center;\n  }\n\n  .typing-metrics-title {\n    font-size: 1.8rem;\n  }\n\n  .typing-metrics-value {\n    font-size: 2.5rem;\n  }\n}\n",
                     "styleUrl": "./typing-metrics.css"
                 }
             ],
@@ -2532,7 +3175,7 @@
                     }
                 ]
             },
-            "templateData": "<div class=\"typing-metrics\">\n    <app-metric>\n        <span class=\"typing-metrics-title\" metrics-title>WPM: </span>\n        <span class=\"typing-metrics-value\" metric-value>{{ wpm() }}</span>\n    </app-metric>\n\n    <app-metric>\n        <span class=\"typing-metrics-title\" metrics-title>Accuracy: </span>\n        <span class=\"typing-metrics-value\" metric-value>{{ accuracy() }} %</span>\n    </app-metric>\n\n    <app-metric>\n        <span class=\"typing-metrics-title\" metrics-title>Time: </span>\n        <span class=\"typing-metrics-value\" metric-value>{{ time() }}</span>\n    </app-metric>\n</div>"
+            "templateData": "<div class=\"typing-metrics\">\n  <app-metric>\n    <span class=\"typing-metrics-title\" metrics-title>WPM: </span>\n    <span class=\"typing-metrics-value\" metric-value>{{ wpm() }}</span>\n  </app-metric>\n\n  <app-metric>\n    <span class=\"typing-metrics-title\" metrics-title>Accuracy: </span>\n    <span class=\"typing-metrics-value\" metric-value>{{ accuracy() }} %</span>\n  </app-metric>\n\n  <app-metric>\n    <span class=\"typing-metrics-title\" metrics-title>Time: </span>\n    <span class=\"typing-metrics-value\" metric-value>{{ time() }}</span>\n  </app-metric>\n</div>\n"
         },
         {
             "name": "TypingStart",
@@ -2630,7 +3273,7 @@
             "assetsDirs": [],
             "styleUrlsData": [
                 {
-                    "data": ".typing-start {\n  display: grid;\n}\n\n.typing-start-content,\n.typing-start-overlay {\n  grid-area: 1 / 1;\n}\n\n.typing-start-content.blurred {\n  filter: blur(9px);\n  pointer-events: none;\n  user-select: none;\n}\n\n.typing-start-overlay {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 1.6rem;\n  z-index: 1;\n  cursor: pointer;\n}\n\n.typing-start-overlay--countdown {\n  cursor: default;\n}\n\n.typing-start-overlay__countdown {\n  color: hsl(214, 100%, 55%);\n  font-size: 6.4rem;\n  font-weight: 700;\n  line-height: 1;\n}\n\n.typing-start-overlay__text {\n  margin: 0;\n  color: white;\n  font-size: 2rem;\n  text-align: center;\n}",
+                    "data": ".typing-start {\n  display: grid;\n}\n\n.typing-start-content,\n.typing-start-overlay {\n  grid-area: 1 / 1;\n}\n\n.typing-start-content.blurred {\n  filter: blur(9px);\n  pointer-events: none;\n  user-select: none;\n}\n\n.typing-start-overlay {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 1.6rem;\n  z-index: 1;\n  cursor: pointer;\n}\n\n.typing-start-overlay--countdown {\n  cursor: default;\n}\n\n.typing-start-overlay__countdown {\n  color: hsl(214, 100%, 55%);\n  font-size: 6.4rem;\n  font-weight: 700;\n  line-height: 1;\n}\n\n.typing-start-overlay__text {\n  margin: 0;\n  color: white;\n  font-size: 2rem;\n  text-align: center;\n}\n",
                     "styleUrl": "./typing-start.css"
                 }
             ],
@@ -2650,7 +3293,7 @@
                     }
                 ]
             },
-            "templateData": "<section class=\"typing-start\">\n  <div class=\"typing-start-content\" [class.blurred]=\"!isStarted() || countdown() > 0\">\n    <ng-content />\n  </div>\n\n  @if (!isStarted()) {\n    <div\n      class=\"typing-start-overlay\"\n      role=\"button\"\n      tabindex=\"0\"\n      (click)=\"started.emit()\"\n      (keydown.enter)=\"started.emit()\"\n      (keydown.space)=\"$event.preventDefault(); started.emit()\"\n    >\n      <app-button-action>Start Typing Test</app-button-action>\n      <p class=\"typing-start-overlay__text\">Or click the text and start typing</p>\n    </div>\n  } @else if (countdown() > 0) {\n    <div class=\"typing-start-overlay typing-start-overlay--countdown\" aria-live=\"polite\">\n      <span class=\"typing-start-overlay__countdown\">{{ countdown() }}</span>\n    </div>\n  }\n</section>"
+            "templateData": "<section class=\"typing-start\">\n  <div class=\"typing-start-content\" [class.blurred]=\"!isStarted() || countdown() > 0\">\n    <ng-content />\n  </div>\n\n  @if (!isStarted()) {\n    <div\n      class=\"typing-start-overlay\"\n      role=\"button\"\n      tabindex=\"0\"\n      (click)=\"started.emit()\"\n      (keydown.enter)=\"started.emit()\"\n      (keydown.space)=\"$event.preventDefault(); started.emit()\"\n    >\n      <app-button-action>Start Typing Test</app-button-action>\n      <p class=\"typing-start-overlay__text\">Or click the text and start typing</p>\n    </div>\n  } @else if (countdown() > 0) {\n    <div class=\"typing-start-overlay typing-start-overlay--countdown\" aria-live=\"polite\">\n      <span class=\"typing-start-overlay__countdown\">{{ countdown() }}</span>\n    </div>\n  }\n</section>\n"
         },
         {
             "name": "TypingTest",
@@ -2706,7 +3349,7 @@
         },
         {
             "name": "TypingTest",
-            "id": "component-TypingTest-3def20620011c129f18cb83880328bdf1dbe4f88c5c691f54904c14f6b3e722a4b6f7187e1137e69c9e600467f71eb6dd60ae5253bfcc78f10d1c14778dc7fcc-1",
+            "id": "component-TypingTest-ed306feac7271f1cd1560c9d88f12d1c3f9f488ede031da9331d887ea9681b8fe9614cf535265bf66f0af9b80e430167589493e43d190554c6185e30341fb64e-1",
             "file": "src/app/features/typing-test/pages/typing-test/typing-test.ts",
             "changeDetection": "ChangeDetectionStrategy.OnPush",
             "encapsulation": [],
@@ -2850,6 +3493,23 @@
                         124,
                         148
                     ]
+                },
+                {
+                    "name": "typingAction",
+                    "coverageIgnore": false,
+                    "defaultValue": "viewChild(TypingAction)",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 28,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        123,
+                        148
+                    ]
                 }
             ],
             "methodsClass": [
@@ -2869,7 +3529,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 29,
+                    "line": 30,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -2904,7 +3564,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 34,
+                    "line": 35,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -2930,7 +3590,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 48,
+                    "line": 50,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -2943,7 +3603,7 @@
                     "optional": false,
                     "returnType": "Promise<void>",
                     "typeParameters": [],
-                    "line": 39,
+                    "line": 40,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -2976,12 +3636,12 @@
             "description": "",
             "rawdescription": "\n",
             "type": "component",
-            "sourceCode": "import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';\nimport type { DifficultyLevel } from '../../components/selector-difficulty/selector-difficulty';\nimport type { TypingMode } from '../../components/selector-mode/selector-mode';\nimport { TypingAction } from '../../components/typing-action/typing-action';\nimport { TypingHeader } from '../../components/typing-header/typing-header';\nimport { TypingStart } from '../../components/typing-start/typing-start';\nimport { TypingEngineService } from '../../services/typing-engine.service';\nimport { TypingTextService } from '../../services/typing-random-text.service';\nimport { ButtonAction } from '../../../../shared/components/button-action/button-action';\nimport { StorageService } from '../../../../shared/services/storage.service';\n\n@Component({\n  selector: 'app-typing-test',\n  imports: [TypingAction, TypingHeader, TypingStart, ButtonAction],\n  providers: [TypingTextService],\n  templateUrl: './typing-test.html',\n  styleUrl: './typing-test.css',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class TypingTest {\n  protected readonly difficulty = signal<DifficultyLevel>('easy');\n  protected readonly engine = inject(TypingEngineService);\n  protected readonly randomText = inject(TypingTextService);\n  private readonly storage = inject(StorageService);\n  protected readonly text = signal<string>('');\n  protected readonly isStarted = signal(false);\n  readonly personalBest = signal(this.storage.get<number>('personal-best', 0));\n\n  onDifficultyChange(level: DifficultyLevel): void {\n    if (this.isStarted()) return;\n    this.difficulty.set(level);\n  }\n\n  onModeChange(mode: TypingMode): void {\n    if (this.isStarted()) return;\n    this.engine.setMode(mode);\n  }\n\n  async onStart(): Promise<void> {\n    if (this.isStarted()) return;\n    this.isStarted.set(true);\n    const text = await this.randomText.loadText(this.difficulty());\n    this.text.set(text);\n    this.engine.loadText(text);\n    this.engine.startWithDelay();\n  }\n\n  onRestart(): void {\n    this.isStarted.set(false);\n    this.engine.reset();\n  }\n}",
+            "sourceCode": "import { ChangeDetectionStrategy, Component, inject, signal, viewChild } from '@angular/core';\nimport type { DifficultyLevel } from '../../components/selector-difficulty/selector-difficulty';\nimport type { TypingMode } from '../../components/selector-mode/selector-mode';\nimport { TypingAction } from '../../components/typing-action/typing-action';\nimport { TypingHeader } from '../../components/typing-header/typing-header';\nimport { TypingStart } from '../../components/typing-start/typing-start';\nimport { TypingEngineService } from '../../services/typing-engine.service';\nimport { TypingTextService } from '../../services/typing-random-text.service';\nimport { ButtonAction } from '../../../../shared/components/button-action/button-action';\nimport { StorageService } from '../../../../shared/services/storage.service';\n\n@Component({\n  selector: 'app-typing-test',\n  imports: [TypingAction, TypingHeader, TypingStart, ButtonAction],\n  providers: [TypingTextService],\n  templateUrl: './typing-test.html',\n  styleUrl: './typing-test.css',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class TypingTest {\n  protected readonly difficulty = signal<DifficultyLevel>('easy');\n  protected readonly engine = inject(TypingEngineService);\n  protected readonly randomText = inject(TypingTextService);\n  private readonly storage = inject(StorageService);\n  protected readonly text = signal<string>('');\n  protected readonly isStarted = signal(false);\n  readonly personalBest = signal(this.storage.get<number>('personal-best', 0));\n  private readonly typingAction = viewChild(TypingAction);\n\n  onDifficultyChange(level: DifficultyLevel): void {\n    if (this.isStarted()) return;\n    this.difficulty.set(level);\n  }\n\n  onModeChange(mode: TypingMode): void {\n    if (this.isStarted()) return;\n    this.engine.setMode(mode);\n  }\n\n  async onStart(): Promise<void> {\n    if (this.isStarted()) return;\n    this.isStarted.set(true);\n    this.typingAction()?.focusInput();\n    const text = await this.randomText.loadText(this.difficulty());\n    this.text.set(text);\n    this.engine.loadText(text);\n    this.engine.startWithDelay();\n  }\n\n  onRestart(): void {\n    this.isStarted.set(false);\n    this.engine.reset();\n  }\n}\n",
             "styleUrl": "./typing-test.css",
             "assetsDirs": [],
             "styleUrlsData": [
                 {
-                    "data": ".typing-page {\n    display: flex;\n    flex-direction: column;\n}\n\n.typing-page__button-reset {\n  --btn-bg: hsl(0, 0%, 100%);\n  --btn-bg-hover: hsl(0, 0%, 22%);\n  --btn-color: rgb(0, 0, 0);\n  margin-top: 4rem;\n  align-self: center;\n}",
+                    "data": ".typing-page {\n  display: flex;\n  flex-direction: column;\n}\n\n.typing-page__button-reset {\n  --btn-bg: hsl(0, 0%, 100%);\n  --btn-bg-hover: hsl(0, 0%, 22%);\n  --btn-color: rgb(0, 0, 0);\n  margin-top: 4rem;\n  align-self: center;\n}\n",
                     "styleUrl": "./typing-test.css"
                 }
             ],
@@ -3015,7 +3675,185 @@
                     }
                 ]
             },
-            "templateData": "<section class=\"typing-page\">\n    <app-typing-header\n        [wpm]=\"engine.wpm()\"\n        [accuracy]=\"engine.accuracy()\"\n        [time]=\"engine.formattedTime()\"\n        [personalBestScore]=\"0\"\n        (difficultyChange)=\"onDifficultyChange($event)\"\n        (modeChange)=\"onModeChange($event)\"\n    />\n\n    <app-typing-start [isStarted]=\"isStarted()\" [countdown]=\"engine.countdown()\" (started)=\"onStart()\">\n        <app-typing-action [change_text]=\"text()\" [active_typing]=\"engine.status() === 'running'\" />\n    </app-typing-start>\n    @if(isStarted()) {\n        <app-button-action class=\"typing-page__button-reset\" (click)=\"onRestart()\">Restart Test ⟳</app-button-action>\n    }\n\n</section>"
+            "templateData": "<section class=\"typing-page\">\n  <app-typing-header\n    [wpm]=\"engine.wpm()\"\n    [accuracy]=\"engine.accuracy()\"\n    [time]=\"engine.formattedTime()\"\n    [personalBestScore]=\"0\"\n    (difficultyChange)=\"onDifficultyChange($event)\"\n    (modeChange)=\"onModeChange($event)\"\n  />\n\n  <app-typing-start\n    [isStarted]=\"isStarted()\"\n    [countdown]=\"engine.countdown()\"\n    (started)=\"onStart()\"\n  >\n    <app-typing-action [change_text]=\"text()\" [active_typing]=\"engine.status() === 'running'\" />\n  </app-typing-start>\n  @if (isStarted()) {\n    <app-button-action class=\"typing-page__button-reset\" (click)=\"onRestart()\"\n      >Restart Test ⟳</app-button-action\n    >\n  }\n</section>\n"
+        },
+        {
+            "name": "TypingTestResult",
+            "id": "component-TypingTestResult-b25c617855290d55952320b426609cd8de485387da0264095997c0bf18899eeed70f5987eb21571bea3a71ad260187ed78d186ab088531aa81bf3f26e5cde552",
+            "file": "src/app/features/typing-test/pages/typing-test-result/typing-test-result.ts",
+            "changeDetection": "ChangeDetectionStrategy.OnPush",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "app-typing-test-result",
+            "styleUrls": [
+                "./typing-test-result.css"
+            ],
+            "styles": [],
+            "templateUrl": [
+                "./typing-test-result.html"
+            ],
+            "templateVariables": [],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [
+                {
+                    "name": "accuracy",
+                    "coverageIgnore": false,
+                    "defaultValue": "100",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "number",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 13,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        148
+                    ],
+                    "required": false
+                },
+                {
+                    "name": "correctChars",
+                    "coverageIgnore": false,
+                    "defaultValue": "0",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "number",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 14,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        148
+                    ],
+                    "required": false
+                },
+                {
+                    "name": "incorrectChars",
+                    "coverageIgnore": false,
+                    "defaultValue": "0",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "number",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 15,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        148
+                    ],
+                    "required": false
+                },
+                {
+                    "name": "isNewPersonalBest",
+                    "coverageIgnore": false,
+                    "defaultValue": "false",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "boolean",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 16,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        148
+                    ],
+                    "required": false
+                },
+                {
+                    "name": "wpm",
+                    "coverageIgnore": false,
+                    "defaultValue": "0",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "number",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 12,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        148
+                    ],
+                    "required": false
+                }
+            ],
+            "outputsClass": [
+                {
+                    "name": "restart",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "void",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 18,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        148
+                    ],
+                    "required": false
+                }
+            ],
+            "propertiesClass": [],
+            "methodsClass": [
+                {
+                    "name": "onRestart",
+                    "coverageIgnore": false,
+                    "args": [],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 20,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": ""
+                }
+            ],
+            "coverageIgnore": false,
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [
+                {
+                    "name": "ButtonAction"
+                }
+            ],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';\nimport { ButtonAction } from '../../../../shared/components/button-action/button-action';\n\n@Component({\n  selector: 'app-typing-test-result',\n  imports: [ButtonAction],\n  templateUrl: './typing-test-result.html',\n  styleUrl: './typing-test-result.css',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class TypingTestResult {\n  readonly wpm = input<number>(0);\n  readonly accuracy = input<number>(100);\n  readonly correctChars = input<number>(0);\n  readonly incorrectChars = input<number>(0);\n  readonly isNewPersonalBest = input<boolean>(false);\n\n  readonly restart = output<void>();\n\n  onRestart(): void {\n    this.restart.emit();\n  }\n}\n",
+            "styleUrl": "./typing-test-result.css",
+            "assetsDirs": [],
+            "styleUrlsData": [
+                {
+                    "data": ".typing-result {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  text-align: center;\n  gap: 1.6rem;\n  padding: 3.2rem 1.6rem;\n}\n\n.typing-result__icon {\n  width: 6.4rem;\n  height: 6.4rem;\n}\n\n.typing-result__title {\n  margin: 0;\n  color: white;\n  font-size: 3.2rem;\n  font-weight: 700;\n}\n\n.typing-result__subtitle {\n  margin: 0;\n  color: hsl(240, 4%, 58%);\n  font-size: 1.6rem;\n}\n\n.typing-result__stats {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 1.6rem;\n  width: 100%;\n  max-width: 54rem;\n  margin: 1.6rem 0;\n}\n\n.typing-result__card {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 0.8rem;\n  padding: 1.6rem;\n  border: 0.1rem solid hsl(240, 3%, 26%);\n  border-radius: 0.8rem;\n  background-color: hsl(0, 0%, 10%);\n}\n\n.typing-result__label {\n  color: hsl(240, 4%, 58%);\n  font-size: 1.6rem;\n}\n\n.typing-result__value {\n  color: white;\n  font-size: 2.4rem;\n  font-weight: 700;\n}\n\n.typing-result__value--accuracy {\n  color: #f44336;\n}\n\n.typing-result__correct {\n  color: #4caf50;\n}\n\n.typing-result__incorrect {\n  color: #f44336;\n}\n\n@media (max-width: 600px) {\n  .typing-result__stats {\n    grid-template-columns: 1fr;\n  }\n}\n",
+                    "styleUrl": "./typing-test-result.css"
+                }
+            ],
+            "stylesData": "",
+            "extends": [],
+            "relationships": {
+                "incoming": [],
+                "outgoing": [
+                    {
+                        "name": "ButtonAction",
+                        "type": "component"
+                    }
+                ]
+            },
+            "templateData": "<section class=\"typing-result\" aria-labelledby=\"result-title\">\n  <img\n    class=\"typing-result__icon\"\n    [src]=\"\n      isNewPersonalBest() ? 'assets/images/icon-new-pb.svg' : 'assets/images/icon-completed.svg'\n    \"\n    alt=\"\"\n    width=\"64\"\n    height=\"64\"\n  />\n\n  <h1 id=\"result-title\" class=\"typing-result__title\">\n    {{ isNewPersonalBest() ? 'High Score Smashed!' : 'Test Complete!' }}\n  </h1>\n\n  <p class=\"typing-result__subtitle\">\n    {{\n      isNewPersonalBest()\n        ? 'You just set a new personal best. Keep pushing!'\n        : 'Solid run. Keep practicing to beat your high score.'\n    }}\n  </p>\n\n  <div class=\"typing-result__stats\">\n    <div class=\"typing-result__card\">\n      <span class=\"typing-result__label\">WPM:</span>\n      <strong class=\"typing-result__value\">{{ wpm() }}</strong>\n    </div>\n\n    <div class=\"typing-result__card\">\n      <span class=\"typing-result__label\">Accuracy:</span>\n      <strong class=\"typing-result__value typing-result__value--accuracy\">{{ accuracy() }}%</strong>\n    </div>\n\n    <div class=\"typing-result__card\">\n      <span class=\"typing-result__label\">Characters:</span>\n      <strong class=\"typing-result__value\">\n        <span class=\"typing-result__correct\">{{ correctChars() }}</span\n        >/<span class=\"typing-result__incorrect\">{{ incorrectChars() }}</span>\n      </strong>\n    </div>\n  </div>\n\n  <app-button-action (clicked)=\"onRestart()\">Go Again</app-button-action>\n</section>\n"
         }
     ],
     "modules": [],
@@ -3030,7 +3868,18 @@
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "ApplicationConfig",
-                "defaultValue": "{\n  providers: [\n    provideBrowserGlobalErrorListeners(),\n    provideRouter(routes)\n  ]\n}"
+                "defaultValue": "{\n  providers: [provideBrowserGlobalErrorListeners(), provideRouter(routes)],\n}"
+            },
+            {
+                "name": "DISMISSED_STORAGE_KEY",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "src/app/shared/components/browser-warning-banner/browser-warning-banner.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "string",
+                "defaultValue": "'browser-warning-dismissed'"
             },
             {
                 "name": "routes",
@@ -3041,7 +3890,18 @@
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Routes",
-                "defaultValue": "[\n  {\n    path: '',\n    loadChildren: () =>\n      \"import('./features/typing-test/typing-test.routes').then(\\n\\\n        (m) => m.TYPING_TEST_ROUTES,\\n\\\n      )\",\n  },\n  {\n    path: '**',\n    redirectTo: '',\n  },\n]"
+                "defaultValue": "[\n  {\n    path: '',\n    loadChildren: () =>\n      \"import('./features/typing-test/typing-test.routes').then((m) => m.TYPING_TEST_ROUTES)\",\n  },\n  {\n    path: '**',\n    redirectTo: '',\n  },\n]"
+            },
+            {
+                "name": "STANDARD_BROWSER_PATTERN",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "src/app/shared/utils/browser-support.util.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "unknown",
+                "defaultValue": "/Chrome\\/|CriOS\\/|Firefox\\/|FxiOS\\/|Safari\\/|Edg\\/|EdgA\\/|EdgiOS\\/|OPR\\//i"
             },
             {
                 "name": "START_DELAY_SECONDS",
@@ -3074,7 +3934,18 @@
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Routes",
-                "defaultValue": "[\n  {\n    path: '',\n    loadComponent: () =>\n      \"import('./pages/typing-test/typing-test').then((m) => m.TypingTest)\",\n  },\n]"
+                "defaultValue": "[\n  {\n    path: '',\n    loadComponent: () => \"import('./pages/typing-test/typing-test').then((m) => m.TypingTest)\",\n  },\n]"
+            },
+            {
+                "name": "UNSUPPORTED_BROWSER_PATTERN",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "src/app/shared/utils/browser-support.util.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "unknown",
+                "defaultValue": "/SamsungBrowser|MiuiBrowser|UCBrowser|HuaweiBrowser|VivoBrowser|HeyTapBrowser|OppoBrowser|QQBrowser|baiduboxapp|Instagram|FBAN|FBAV|Line\\/|TikTok|BytedanceWebview|;\\s*wv\\)/i"
             }
         ],
         "functions": [
@@ -3248,6 +4119,38 @@
                         }
                     }
                 ]
+            },
+            {
+                "name": "isSupportedBrowser",
+                "file": "src/app/shared/utils/browser-support.util.ts",
+                "ctype": "miscellaneous",
+                "subtype": "function",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "rawdescription": "Checks whether the current User-Agent belongs to a standard browser\n(Chrome, Firefox, Safari, Edge, Opera) without force-dark wrappers or in-app WebViews.",
+                "description": "<p>Checks whether the current User-Agent belongs to a standard browser\n(Chrome, Firefox, Safari, Edge, Opera) without force-dark wrappers or in-app WebViews.</p>\n",
+                "displayName": "isSupportedBrowser",
+                "args": [
+                    {
+                        "name": "userAgent",
+                        "type": "string",
+                        "deprecated": false,
+                        "deprecationMessage": ""
+                    }
+                ],
+                "returnType": "boolean",
+                "jsdoctags": [
+                    {
+                        "name": "userAgent",
+                        "type": "string",
+                        "deprecated": false,
+                        "deprecationMessage": "",
+                        "tagName": {
+                            "text": "param"
+                        }
+                    }
+                ]
             }
         ],
         "typealiases": [
@@ -3316,7 +4219,20 @@
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "ApplicationConfig",
-                    "defaultValue": "{\n  providers: [\n    provideBrowserGlobalErrorListeners(),\n    provideRouter(routes)\n  ]\n}"
+                    "defaultValue": "{\n  providers: [provideBrowserGlobalErrorListeners(), provideRouter(routes)],\n}"
+                }
+            ],
+            "src/app/shared/components/browser-warning-banner/browser-warning-banner.ts": [
+                {
+                    "name": "DISMISSED_STORAGE_KEY",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "src/app/shared/components/browser-warning-banner/browser-warning-banner.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "defaultValue": "'browser-warning-dismissed'"
                 }
             ],
             "src/app/app.routes.ts": [
@@ -3329,7 +4245,31 @@
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "Routes",
-                    "defaultValue": "[\n  {\n    path: '',\n    loadChildren: () =>\n      \"import('./features/typing-test/typing-test.routes').then(\\n\\\n        (m) => m.TYPING_TEST_ROUTES,\\n\\\n      )\",\n  },\n  {\n    path: '**',\n    redirectTo: '',\n  },\n]"
+                    "defaultValue": "[\n  {\n    path: '',\n    loadChildren: () =>\n      \"import('./features/typing-test/typing-test.routes').then((m) => m.TYPING_TEST_ROUTES)\",\n  },\n  {\n    path: '**',\n    redirectTo: '',\n  },\n]"
+                }
+            ],
+            "src/app/shared/utils/browser-support.util.ts": [
+                {
+                    "name": "STANDARD_BROWSER_PATTERN",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "src/app/shared/utils/browser-support.util.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "defaultValue": "/Chrome\\/|CriOS\\/|Firefox\\/|FxiOS\\/|Safari\\/|Edg\\/|EdgA\\/|EdgiOS\\/|OPR\\//i"
+                },
+                {
+                    "name": "UNSUPPORTED_BROWSER_PATTERN",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "src/app/shared/utils/browser-support.util.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "defaultValue": "/SamsungBrowser|MiuiBrowser|UCBrowser|HuaweiBrowser|VivoBrowser|HeyTapBrowser|OppoBrowser|QQBrowser|baiduboxapp|Instagram|FBAN|FBAV|Line\\/|TikTok|BytedanceWebview|;\\s*wv\\)/i"
                 }
             ],
             "src/app/features/typing-test/services/typing-engine.service.ts": [
@@ -3366,7 +4306,7 @@
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "Routes",
-                    "defaultValue": "[\n  {\n    path: '',\n    loadComponent: () =>\n      \"import('./pages/typing-test/typing-test').then((m) => m.TypingTest)\",\n  },\n]"
+                    "defaultValue": "[\n  {\n    path: '',\n    loadComponent: () => \"import('./pages/typing-test/typing-test').then((m) => m.TypingTest)\",\n  },\n]"
                 }
             ]
         },
@@ -3543,6 +4483,40 @@
                         }
                     ]
                 }
+            ],
+            "src/app/shared/utils/browser-support.util.ts": [
+                {
+                    "name": "isSupportedBrowser",
+                    "file": "src/app/shared/utils/browser-support.util.ts",
+                    "ctype": "miscellaneous",
+                    "subtype": "function",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "Checks whether the current User-Agent belongs to a standard browser\n(Chrome, Firefox, Safari, Edge, Opera) without force-dark wrappers or in-app WebViews.",
+                    "description": "<p>Checks whether the current User-Agent belongs to a standard browser\n(Chrome, Firefox, Safari, Edge, Opera) without force-dark wrappers or in-app WebViews.</p>\n",
+                    "displayName": "isSupportedBrowser",
+                    "args": [
+                        {
+                            "name": "userAgent",
+                            "type": "string",
+                            "deprecated": false,
+                            "deprecationMessage": ""
+                        }
+                    ],
+                    "returnType": "boolean",
+                    "jsdoctags": [
+                        {
+                            "name": "userAgent",
+                            "type": "string",
+                            "deprecated": false,
+                            "deprecationMessage": "",
+                            "tagName": {
+                                "text": "param"
+                            }
+                        }
+                    ]
+                }
             ]
         },
         "groupedEnumerations": {},
@@ -3630,7 +4604,7 @@
         ]
     },
     "coverage": {
-        "count": 0,
+        "count": 2,
         "status": "low",
         "files": [
             {
@@ -3677,7 +4651,7 @@
                 "linktype": "component",
                 "name": "SelectorDifficulty",
                 "coveragePercent": 0,
-                "coverageCount": "0/4",
+                "coverageCount": "0/5",
                 "status": "low"
             },
             {
@@ -3696,7 +4670,7 @@
                 "linktype": "component",
                 "name": "SelectorMode",
                 "coveragePercent": 0,
-                "coverageCount": "0/4",
+                "coverageCount": "0/5",
                 "status": "low"
             },
             {
@@ -3715,7 +4689,7 @@
                 "linktype": "component",
                 "name": "TypingAction",
                 "coveragePercent": 0,
-                "coverageCount": "0/6",
+                "coverageCount": "0/12",
                 "status": "low"
             },
             {
@@ -3755,12 +4729,21 @@
                 "status": "low"
             },
             {
+                "filePath": "src/app/features/typing-test/pages/typing-test-result/typing-test-result.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "TypingTestResult",
+                "coveragePercent": 0,
+                "coverageCount": "0/8",
+                "status": "low"
+            },
+            {
                 "filePath": "src/app/features/typing-test/pages/typing-test/typing-test.ts",
                 "type": "component",
                 "linktype": "component",
                 "name": "TypingTest",
                 "coveragePercent": 0,
-                "coverageCount": "0/12",
+                "coverageCount": "0/13",
                 "status": "low"
             },
             {
@@ -3908,6 +4891,25 @@
                 "status": "low"
             },
             {
+                "filePath": "src/app/shared/components/browser-warning-banner/browser-warning-banner.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "BrowserWarningBanner",
+                "coveragePercent": 0,
+                "coverageCount": "0/6",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/shared/components/browser-warning-banner/browser-warning-banner.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "DISMISSED_STORAGE_KEY",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
                 "filePath": "src/app/shared/components/button-action/button-action.ts",
                 "type": "component",
                 "linktype": "component",
@@ -3923,6 +4925,24 @@
                 "name": "ButtonSelector",
                 "coveragePercent": 0,
                 "coverageCount": "0/2",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/shared/components/dropdown/dropdown.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "Dropdown",
+                "coveragePercent": 0,
+                "coverageCount": "0/11",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/shared/components/dropdown/dropdown.ts",
+                "type": "interface",
+                "linktype": "interface",
+                "name": "DropdownOption",
+                "coveragePercent": 0,
+                "coverageCount": "0/3",
                 "status": "low"
             },
             {
@@ -3950,6 +4970,36 @@
                 "name": "StorageService",
                 "coveragePercent": 0,
                 "coverageCount": "0/5",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/shared/utils/browser-support.util.ts",
+                "type": "function",
+                "linktype": "miscellaneous",
+                "linksubtype": "function",
+                "name": "isSupportedBrowser",
+                "coveragePercent": 100,
+                "coverageCount": "1/1",
+                "status": "very-good"
+            },
+            {
+                "filePath": "src/app/shared/utils/browser-support.util.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "STANDARD_BROWSER_PATTERN",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/shared/utils/browser-support.util.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "UNSUPPORTED_BROWSER_PATTERN",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
                 "status": "low"
             }
         ]

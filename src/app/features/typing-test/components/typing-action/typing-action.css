@@ -9,7 +9,9 @@
 }
 
 .typing_action__input {
-  position: absolute;
+  position: fixed;
+  top: 50%;
+  left: 0;
   opacity: 0;
   pointer-events: none;
   width: 1px;
@@ -19,6 +21,7 @@
 }
 
 .typing_action__game {
+  position: relative;
   height: 100%;
   overflow: hidden;
 }
@@ -33,7 +36,6 @@
 
 .typing_action__text_type {
   background-color: #444;
-  padding: 0rem 0.2rem;
 }
 
 .is_correct {

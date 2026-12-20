@@ -43,7 +43,24 @@ export class TypingAction implements OnInit {
       }
 
       const activeChar = this.charElements()[index]?.nativeElement;
-      activeChar?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      if (!activeChar) return;
+
+      const charTop = activeChar.offsetTop;
+      const charBottom = charTop + activeChar.offsetHeight;
+      const viewTop = container.scrollTop;
+      const viewBottom = viewTop + container.clientHeight;
+
+      if (charBottom > viewBottom) {
+        container.scrollTo({
+          top: Math.max(0, charTop - container.clientHeight / 3),
+          behavior: 'smooth',
+        });
+      } else if (charTop < viewTop) {
+        container.scrollTo({
+          top: charTop,
+          behavior: 'smooth',
+        });
+      }
     });
   }
 

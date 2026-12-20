@@ -1,0 +1,39 @@
+.browser-warning {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 1.2rem 1.6rem;
+  margin-bottom: 1.6rem;
+  border: 0.1rem solid hsl(45, 90%, 55%);
+  border-radius: 0.8rem;
+  background-color: hsl(45, 30%, 14%);
+  color: hsl(45, 90%, 88%);
+  font-size: 1.4rem;
+  line-height: 1.5;
+}
+
+.browser-warning__message {
+  margin: 0;
+}
+
+.browser-warning__close {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border: 0.1rem solid currentColor;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: inherit;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.browser-warning__close:hover,
+.browser-warning__close:focus-visible {
+  background-color: hsl(45, 40%, 24%);
+}

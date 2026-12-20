@@ -1,0 +1,17 @@
+@if (visible()) {
+  <aside class="browser-warning" role="alert" aria-live="polite">
+    <p class="browser-warning__message">
+      Unsupported browser detected. For the best visual experience, please open this app in
+      <strong>Chrome</strong>, <strong>Firefox</strong>, <strong>Safari</strong>, or
+      <strong>Edge</strong>.
+    </p>
+    <button
+      type="button"
+      class="browser-warning__close"
+      aria-label="Dismiss browser warning"
+      (click)="dismiss()"
+    >
+      ×
+    </button>
+  </aside>
+}

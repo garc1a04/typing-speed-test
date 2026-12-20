@@ -9,3 +9,23 @@
   align-items: center;
   gap: 0.4rem;
 }
+
+.selector-dropdown {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .selector {
+    width: 100%;
+  }
+
+  .selector-buttons,
+  .selector-title {
+    display: none;
+  }
+
+  .selector-dropdown {
+    display: block;
+    width: 100%;
+  }
+}

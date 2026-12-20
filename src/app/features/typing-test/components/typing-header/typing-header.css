@@ -23,4 +23,19 @@
   .typing-header__principal {
     margin-bottom: 1.5rem;
   }
+
+  .typing-header__data {
+    gap: 3rem;
+  }
+
+  .typing-header__selectors {
+    gap: 1rem;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .typing-header__selectors > * {
+    flex: 1;
+    min-width: 0;
+  }
 }

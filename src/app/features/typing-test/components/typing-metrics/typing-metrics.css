@@ -11,7 +11,7 @@
 }
 
 .typing-metrics-title {
-  color: hsl(240, 3%, 46%);
+  color: hsl(240, 4%, 58%);
 }
 
 .typing-metrics-value {
@@ -20,7 +20,7 @@
 }
 
 .typing-metrics-line {
-  color: hsl(240, 3%, 46%);
+  color: hsl(240, 4%, 58%);
   height: 1rem;
 }
 

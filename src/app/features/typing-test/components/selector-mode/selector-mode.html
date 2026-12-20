@@ -2,11 +2,21 @@
   <span class="selector-mode-title" selector-title> Mode: </span>
 
   <ng-container class="selector-mode-buttons" selector-buttons>
-    <app-button-selector [isActive]="selectedMode() === 'timed'" (click)="selectMode('timed')"
-      >Timed (60s)</app-button-selector
-    >
-    <app-button-selector [isActive]="selectedMode() === 'passage'" (click)="selectMode('passage')"
-      >Passage</app-button-selector
-    >
+    @for (option of options; track option.value) {
+      <app-button-selector
+        [isActive]="selectedMode() === option.value"
+        (click)="selectMode(option.value)"
+      >
+        {{ option.label }}
+      </app-button-selector>
+    }
+  </ng-container>
+
+  <ng-container class="selector-dropdown" selector-dropdown>
+    <app-dropdown
+      [options]="options"
+      [selected]="selectedMode()"
+      (selectedChange)="selectMode($event)"
+    />
   </ng-container>
 </app-selector>

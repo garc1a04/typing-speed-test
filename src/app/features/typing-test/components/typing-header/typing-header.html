@@ -1,20 +1,19 @@
 <section class="typing-header">
-    <section class="typing-header__principal">
-        <picture>
-            <source media="(min-width: 768px)" srcset="assets/images/logo-large.svg" />
-            <img src="assets/images/logo-small.svg" alt="Typing Speed Test" />
-        </picture>
-        <app-personal-best-badge [score]="personalBestScore()" />
-    </section>
-    <section class="typing-header__data">
+  <section class="typing-header__principal">
+    <picture>
+      <source media="(min-width: 768px)" srcset="assets/images/logo-large.svg" />
+      <img src="assets/images/logo-small.svg" alt="Typing Speed Test" />
+    </picture>
+    <app-personal-best-badge [score]="personalBestScore()" />
+  </section>
+  <section class="typing-header__data">
+    <div class="typing-header__metrics">
+      <app-typing-metrics [wpm]="wpm()" [accuracy]="accuracy()" [time]="time()" />
+    </div>
 
-        <div class="typing-header__metrics">
-            <app-typing-metrics [wpm]="wpm()" [accuracy]="accuracy()" [time]="time()" />
-        </div>
-
-        <div class="typing-header__selectors">
-            <app-selector-difficulty (difficultySelected)="onDifficultyChange($event)" />
-            <app-selector-mode (modeSelected)="onModeChange($event)" />
-        </div>
-    </section>
+    <div class="typing-header__selectors">
+      <app-selector-difficulty (difficultySelected)="onDifficultyChange($event)" />
+      <app-selector-mode (modeSelected)="onModeChange($event)" />
+    </div>
+  </section>
 </section>

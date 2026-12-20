@@ -1,12 +1,14 @@
-import { Directive, HostListener, output } from '@angular/core';
+import { Directive, output } from '@angular/core';
 
 @Directive({
   selector: '[appTypingListenerDirective]',
+  host: {
+    '(window:keydown)': 'onKeyDown($event)',
+  },
 })
 export class TypingListenerDirective {
   readonly keyPressed = output<string>();
 
-  @HostListener('window:keydown', ['$event'])
   onKeyDown(event: KeyboardEvent): void {
     if (
       event.ctrlKey ||

@@ -1,26 +1,26 @@
 .typing-header {
-    margin-bottom: 2rem;
+  margin-bottom: 2rem;
 }
 
 .typing-header__principal {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    margin-bottom: 5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 5rem;
 }
 
 .typing-header__selectors,
 .typing-header__data {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5rem;
 }
 
 @media (max-width: 768px) {
-    .typing-header__principal {
+  .typing-header__principal {
     margin-bottom: 1.5rem;
-    }
+  }
 }

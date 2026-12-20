@@ -1,11 +1,10 @@
+import type { ElementRef, OnInit } from '@angular/core';
 import {
   ChangeDetectionStrategy,
   Component,
   effect,
-  type ElementRef,
   inject,
   input,
-  type OnInit,
   viewChild,
   viewChildren,
 } from '@angular/core';
@@ -27,7 +26,6 @@ export class TypingAction implements OnInit {
   private readonly hiddenInput = viewChild<ElementRef<HTMLInputElement>>('hiddenInput');
   private readonly gameContainer = viewChild<ElementRef<HTMLElement>>('gameContainer');
   private readonly charElements = viewChildren<ElementRef<HTMLSpanElement>>('charEl');
-
   constructor() {
     effect(() => {
       const text = this.change_text();

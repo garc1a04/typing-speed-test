@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { ButtonAction } from '../../../../shared/components/button-action/button-action';
 
 @Component({
@@ -6,6 +6,7 @@ import { ButtonAction } from '../../../../shared/components/button-action/button
   imports: [ButtonAction],
   templateUrl: './typing-start.html',
   styleUrl: './typing-start.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TypingStart {
   readonly isStarted = input<boolean>(false);

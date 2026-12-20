@@ -1,8 +1,10 @@
 <section
   class="typing_action"
+  tabindex="0"
   appTypingListenerDirective
   (keyPressed)="engine.registerKey($event)"
   (click)="focusInput()"
+  (keydown.enter)="focusInput()"
 >
   <input
     #hiddenInput

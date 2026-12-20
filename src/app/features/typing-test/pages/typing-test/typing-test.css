@@ -1,6 +1,6 @@
 .typing-page {
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 }
 
 .typing-page__button-reset {
